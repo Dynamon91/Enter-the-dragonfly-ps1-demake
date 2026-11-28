@@ -5,7 +5,7 @@ typedef S52Byte U8;typedef S52Word U32;
 static U32 rd16(const U8*p){return p[0]|(U32)p[1]<<8;}
 static U32 rd32(const U8*p){return rd16(p)|rd16(p+2)<<16;}
 static void cp(void*d,const void*s,U32 n){volatile U8*a=d;const volatile U8*b=s;while(n--)*a++=*b++;}
-static U32 crc(const U8*p,U32 n){U32 c=~0u;while(n--){c^=*p++;for(int i=0;i<8;i++)c=(c>>1)^(0xedb88320u&-(c&1));}return ~c;}
+static U32 crc(const U8*p,U32 n){static const U32 t[16]={0,0x1db71064u,0x3b6e20c8u,0x26d930acu,0x76dc4190u,0x6b6b51f4u,0x4db26158u,0x5005713cu,0xedb88320u,0xf00f9344u,0xd6d6a3e8u,0xcb61b38cu,0x9b64c2b0u,0x86d3d2d4u,0xa00ae278u,0xbdbdf21cu};U32 c=~0u;while(n--){c^=*p++;c=(c>>4)^t[c&15];c=(c>>4)^t[c&15];}return ~c;}
 static const U8* entry(const Texture54*t,int g){U32 lo=0,hi=(t->len-12)/12;while(lo<hi){U32 m=lo+(hi-lo)/2;const U8*e=t->idx+12+12*m;U32 k=rd32(e);if(k==(U32)g)return e;if(k<(U32)g)lo=m+1;else hi=m;}return 0;}
 int texture54_validate(const Texture54*t){
  if(!t||!t->idx||!t->material_groups||!t->materials||t->materials>65536||t->len<12||t->len>12+12*TEX54_GROUPS||(t->len-12)%12||rd32(t->idx)!=0x49545445u||rd16(t->idx+4)!=1||rd16(t->idx+6)!=12)return 0;
