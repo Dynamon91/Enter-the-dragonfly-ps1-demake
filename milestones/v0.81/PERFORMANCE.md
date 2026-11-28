@@ -1,0 +1,13 @@
+# Performance milestone 81 — cooperative terrain and resident textures
+
+Actual native disc updated is the recovered M29 Dojo fork, not the unavailable complete unified v0.74/v0.75 build. Portable dual-ticket CD scheduler added here. Full native source, tests and disc update delivered in conversation.
+
+All 52 indexed Dojo terrain texture groups fit existing 64 VRAM slots. Preload and CRC-validate 156 sectors at startup. No terrain texture reads, frequency scans, evictions or uploads during gameplay. Original texture payload unchanged; one untextured source material unchanged. 181 VRAM rectangles verified nonoverlapping including quest and boot graphics; 52 injected texture-read failures rejected.
+
+Terrain and music use two logical tickets with fair alternation at burst boundaries, one physical controller, at most 8 sectors per burst. Safe main-thread render/VBlank points can pump queued bursts; synchronous waits service playback only. Terrain predicts first anchor crossing within 24 updates; reads directly into reserved cache slots, retains old page until validation and commit. Reset drains pending request before discard. Holds at boundaries if data unavailable; reversal may await pending neighborhood. Cache compaction, CRC and synchronous dialogue/quest reads can still stall. More seeks and longer startup possible.
+
+Actual recovered Dojo fixture tests: 448 neighbor workloads and 448 successful commits in each schedule; 284 vs 222 simulated hold frames, 670 completed terrain blocks, 449 music chunks, 908 foreground reads in final schedule. 60 reversal/corruption/fault scenarios. 252451 conservative and 251720 opportunistic assertions. Integrated music workload 1782781 assertions, 256 cue changes, 2446 off-update starts and zero simulated underruns. Not continuous gameplay or hardware timing tests.
+
+Native MIPS-I link 1877424 bytes, 23120 bytes before reserved stack; 12000 packet capacity retained. Independent rebuild matched EXE SHA256 ce0f19ca236e473940d98a99559dfc0922a7a1ba03fa45cd57c3fb99ea929937. Incremental image 172683 sectors, SHA256 d880446e37981ca14fa4e5d9ae9b381efd735920c790fd061563f9f4190c99fc. All 21 ISO files verified, 20 unchanged, 172411 unchanged raw sectors and 272 rebuilt sectors checked. Source ZIP SHA256 793b86b925296714d52c89ba7032110b39d4ea2c292113347d5755171f66acf2; update ZIP SHA256 33607065253ef6e19742582c58e50534d1533cea4258aad5cc443fc099b8718d.
+
+No emulator/physical execution. Actual 30 FPS, audio continuity, full campaign asset recovery, all remaining gameplay, cinematics, voice bindings and memory-card I/O remain unverified or incomplete. Original content is not reduced. Weighted v0.75 estimate 50.90% unchanged; no additional gameplay completion credit.
