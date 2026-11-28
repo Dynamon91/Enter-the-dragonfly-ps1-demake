@@ -25,9 +25,15 @@ int scene52_init(Cache52*c,S52Byte*a,S52Byte*b){
  if((aa>bb?aa-bb:bb-aa)<SCENE52_BYTES)return 0;
  c->buf[0]=a;c->buf[1]=b;c->active=-1;return 1;
 }
+/* Reuse requires immutable index AND matching media identity. The original
+ * ABI does not store a read callback or context. Therefore only the explicit
+ * opt-in scene52_switch_reuse entry point may reuse a live page; its caller
+ * attests that the same data extent and index are still mounted. */
+static void copy52(S52Byte*d,const S52Byte*s,S52Word n){while(n--)*d++=*s++;}
+static int same52(const Scene52*a,const Scene52*b){return a->idx==b->idx&&a->len==b->len&&a->sectors==b->sectors&&a->materials==b->materials&&a->level==b->level;}
 /* Preflight all neighborhood sizes before issuing a read. Failed reads cannot
  * overwrite the live page or publish a partial scene. Synchronous prototype. */
-int scene52_switch(Cache52*c,const Scene52*s,int x,int z,S52Read read,void*ctx){
+static int switch52(Cache52*c,const Scene52*s,int x,int z,S52Read read,void*ctx,int reuse){
  if(!c||!s||!read||!bounded(x)||!bounded(z)||c->active< -1||c->active>1)return 0;
  Scene52 checked;if(!scene52_open(&checked,s->idx,s->len,s->sectors,s->materials,s->level))return 0;
  int slot=c->active==0?1:0;Page52*p=c->pages+slot;S52Word n=0,used=0;int ax=anchor(x),az=anchor(z);
@@ -38,9 +44,24 @@ int scene52_switch(Cache52*c,const Scene52*s,int x,int z,S52Read read,void*ctx){
   p->id[n]=i;p->offset[n++]=used;used+=bytes;
  }
  if(!n)return 0;
+ const Page52*old=0;int active=c->active;
+ if(reuse&&active>=0&&same52(c->scene+active,&checked)&&c->pages[active].count<=SCENE52_CAP&&c->pages[active].bytes<=SCENE52_BYTES)old=c->pages+active;
+ if(old&&old->count==n&&old->bytes==used){int identical=1;for(S52Word j=0;j<n;j++)if(old->id[j]!=p->id[j]||old->offset[j]!=p->offset[j]){identical=0;break;}if(identical)return 1;}
  for(S52Word i=0;i<n;i++){
   S52Word cap=(i+1<n?p->offset[i+1]:used)-p->offset[i];
+  int retained=0;
+  if(old)for(S52Word j=0;j<old->count;j++)if(old->id[j]==p->id[i]){
+   S52Word off=old->offset[j],end=j+1<old->count?old->offset[j+1]:old->bytes;
+   if(off<=end&&end<=old->bytes&&end-off==cap&&old->meta[j][0]==p->id[i]){
+    copy52(c->buf[slot]+p->offset[i],c->buf[active]+off,cap);
+    for(unsigned k=0;k<7;k++)p->meta[i][k]=old->meta[j][k];retained=1;
+   }break;
+  }
+  if(retained)continue;
   if(!sector16_load(checked.idx,checked.len,p->id[i],checked.sectors,checked.materials,checked.render,checked.collision,c->buf[slot]+p->offset[i],cap,read,ctx,p->meta[i]))return 0;
  }
  p->count=n;p->bytes=used;c->scene[slot]=checked;c->active=slot;return 1;
 }
+/* Legacy callers retain their original read/validation semantics. */
+int scene52_switch(Cache52*c,const Scene52*s,int x,int z,S52Read read,void*ctx){return switch52(c,s,x,z,read,ctx,0);}
+int scene52_switch_reuse(Cache52*c,const Scene52*s,int x,int z,S52Read read,void*ctx){return switch52(c,s,x,z,read,ctx,1);}
