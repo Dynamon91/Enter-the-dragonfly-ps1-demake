@@ -1,0 +1,13 @@
+# Performance milestone 83 — cooperative quest I/O and lossless pose cache
+
+The updated native disc is the recovered M29 Dojo fork, not a complete unified v0.74/v0.75 disc. Existing full-project weighted estimate 50.90% unchanged. No emulator/hardware test.
+
+Four logical tickets (music, terrain, voice, quest), one physical CD controller. Quest bank mount moved to startup, one-sector cooperative program/text reads, private staging, cancellation drains pending reads. Program published only after validation; 509 source full-sector subtitle CRCs. Prompt voice queued after initial choice is ready. Existing diagnostic campaign VM, not native all-world quest triggers.
+
+5,245,343 UBSan assertions; 509 exact original captions, every caption payload mutation rejected, 234 programs x 9 scenarios = 2,106; 2,070 terminate, 36 repeated-choice paths match previous VM through 256 events. 12,291 dialogue events, 4,656 choices, 300 scenario awards (not new unique gameplay rewards), 12 cancellation and 2 fault scenarios. Four-ticket music test 1,933,197 assertions, 256 cues changes, 2,303 off-update starts; all 942 supported voice clips tested, 67,363,261 assertions, zero simulated underruns. Two oversized assets, 205 unresolved mappings and 23 provisional aliases unchanged.
+
+36 existing NPC pose samples losslessly zero/literal-run packed: 55,152 -> 34,453 bytes plus 6,168-byte shared four-frame cache. 7,505,671 assertions, 4,860 interpolation combinations, 121 decodes and 18,643 hits in test workload. No quantization or sample reduction. Actual decoder costs unmeasured.
+
+MIPS-I native linked RAM 1,882,384 bytes; 18,160 bytes before reserved region (5,936 more than milestone82); 12,000 packet capacity retained. EXE SHA256 9ad9dc87d9e63a739dc29f115f5e1db06a786de33dca142e0b4f9022c1d1902a; independent rebuild byte-identical. Raw image 173,220 sectors SHA256 fd560484bf991411d103db9a641ca1c8ec7561fac24f0184e7546b95f48a3fce. All 21 ISO files compared, 20 unchanged including all original soundtrack/voice/terrain banks; 172,953 unchanged raw sectors and 267 rebuilt sectors checked. Installer verified. Source archive SHA256 4c54e6e96aa0acc59170a4252253b9cb02a6c20c52df10ab0813cb7403589c2b; incremental update SHA256 0c1e47d59821d7f22145127fb00e4cd18616bf127912e2e5eae8a1bd3a9809f7. Delivered separately in conversation.
+
+Portable source added here. Quest VM, generated metadata/CRC/pose tables, host tests and actual M29 glue are in the source bundle. Full unified loader/asset recovery, real-world quest integration, cinematics, memory-card operation and emulator testing remain required. Synchronous SPU DMA, startup/reset reads and terrain-boundary holds still possible. No original bank assets uploaded.
