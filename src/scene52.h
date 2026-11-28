@@ -13,4 +13,6 @@ typedef struct {Page52 pages[2];S52Byte *buf[2];Scene52 scene[2];int active;} Ca
 int scene52_open(Scene52*,const S52Byte*,S52Word,S52Word,S52Word,S52Word);
 int scene52_init(Cache52*,S52Byte*,S52Byte*);
 int scene52_switch(Cache52*,const Scene52*,int,int,S52Read,void*);
+/* Opt-in only: active index, data extent, and read media identity unchanged. */
+int scene52_switch_reuse(Cache52*,const Scene52*,int,int,S52Read,void*);
 #endif
