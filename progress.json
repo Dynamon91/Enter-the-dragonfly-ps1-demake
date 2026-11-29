@@ -43,6 +43,6 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 95,
-  "latest_source_milestone_notes": "M95 shared project-ID ledger and quest physical RAM overlap safeguards; 10/10 portable runs passed; exact full-source archive recovery pending."
+  "latest_source_milestone": 96,
+  "latest_source_milestone_notes": "M96 native overlay transfer entry point, 100 world pairs and 1000 injected failures, MIPS-I object; full selector and assets missing."
 }

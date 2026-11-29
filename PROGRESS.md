@@ -84,3 +84,7 @@ Bind cached/in-flight quest sectors to their staging pointers; reread when a poi
 ## Milestone 95 — Cross-system integration checks
 
 Shared ledger mutation and workprint gate validation, physical quest-output RAM overlap checks, and a consolidated ten-run UBSan regression suite passed. Native archive recovery scans found 0/2 exact historical archives. See [M95](milestones/m95-cross-system.md). No new gameplay or native disc credit; estimate remains 50.9%.
+
+## Milestone 96 — Resident overlay transfer
+
+Added checked resident overlay transfer with actual CD17 and launch72 interfaces. 100 synthetic world-pair transfers, 600 read failures and 400 sector corruption cases passed. MIPS-I object compiled; M95 regressions 10/10 passed. Complete selector and original volume inputs still missing. See [M96](milestones/m96-loader.md).
