@@ -83,3 +83,7 @@ Spyro and Enter the Dragonfly belong to their respective rights holders. This in
 ## M105 — In-game return to selector
 
 [Build and test instructions](milestones/m105-return.md). Select + Start returns to the shared developer selector from either recovered level; original Start-only reset preserved. No emulator verification, new levels or persistent progress.
+
+## M106 — Session progression
+
+[Build and verification](milestones/m106-session-progress.md). Select + Start retains collected gems, consumed baskets and defeated Dojo enemies across developer level switching within one session. Native linked disc; not memory-card saving or emulator verification.

@@ -112,3 +112,7 @@ See [M101](milestones/m101-full-ps2-source.md) for actual whole-disc counts and 
 ## M105 — In-game return to selector
 
 Two exact executable patches and native resident trampolines tested on 131,072 input paths. [M105 details](milestones/m105-return.md). Shared developer travel, not original portals; no additional campaign completion credit.
+
+## M106 — Session progress
+
+625 reward/enemy identities tracked across two recovered levels; 1024 host capture/restore operations, 2048 invalid-state checks, 131136 linked trampoline paths. [M106 details](milestones/m106-session-progress.md). Eight worlds and sixteen minigames still absent from current disc; historical estimate unchanged.

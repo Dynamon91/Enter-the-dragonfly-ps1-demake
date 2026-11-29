@@ -43,8 +43,8 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 105,
-  "latest_source_milestone_notes": "M105 in-game Select+Start return hooks for recovered Hub and Dojo; 131072 actual instruction-path tests, 5485 raw sectors, 494 payload sectors and 20 failure tests passed. No full emulator run or new levels.",
+  "latest_source_milestone": 106,
+  "latest_source_milestone_notes": "M106 native session collectible/enemy checkpoint and restore for recovered Hub and Dojo; 1024 capture/restore operations and 2048 invalid states checked, 131136 hook paths tested, no full emulator.",
   "full_ps2_source_conversion": {
     "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
     "files": 103,
@@ -69,10 +69,13 @@
   "current_recovered_gameplay_disc": {
     "locations": 2,
     "fully_verified": 0,
-    "raw_sectors": 5485,
+    "raw_sectors": 5487,
     "existing_files_preserved": 9,
     "patched_executables": 2,
     "developer_return_hook": true,
+    "session_reward_identities": 625,
+    "session_persistence": true,
+    "memory_card": false,
     "emulator_verified": false
   }
 }

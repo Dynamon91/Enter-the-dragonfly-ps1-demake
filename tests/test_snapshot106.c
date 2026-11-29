@@ -1,0 +1,10 @@
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include "snapshot106.h"
+static Session72 s,prior;
+static U72 seed=106;
+static U72 rnd(void){return seed=1664525u*seed+1013904223u;}
+typedef struct {B72 g[290],b[90],e[25];U72 gs,bs;} State;
+static void values(const char*path,U72 offset,B72*out,U72 n){FILE*f=fopen(path,"rb");assert(f);assert(!fseek(f,offset-0x80010000u,SEEK_SET));assert(fread(out,1,n,f)==n);fclose(f);}
+int main(int argc,char**argv){assert(argc==3);B72 gv[2][290],bv[90];values(argv[1],0x8003de04,gv[0],290);values(argv[2],0x800445d4,gv[1],193);values(argv[2],0x8004499c,bv,90);clear72(&s);unsigned tests=0,invalid=0;for(unsigned r=0;r<256;r++){State live[2]={{0}},saved[2];for(U72 w=0;w<2;w++){State*p=live+w;Live106 l={w?193:290,w?90:27,w?25:0,p->g,p->b,p->e,&p->gs,&p->bs,gv[w],w?bv:0};for(U72 i=0;i<l.ng;i++){p->g[i]=(rnd()>>20)&1;p->gs+=p->g[i]*gv[w][i];}for(U72 i=0;i<l.nb;i++){p->b[i]=(rnd()>>20)%3;if(p->b[i]==2)p->bs+=w?bv[i]:1;}for(U72 i=0;i<l.ne;i++)p->e[i]=(rnd()>>20)&1;saved[w]=*p;for(U72 i=0;i<l.nb;i++)if(saved[w].b[i]==1)saved[w].b[i]=0;assert(capture106(&s,w,&l));tests++;}for(U72 w=0;w<2;w++){State*p=live+w;Live106 l={w?193:290,w?90:27,w?25:0,p->g,p->b,p->e,&p->gs,&p->bs,gv[w],w?bv:0};memset(p,0,sizeof *p);assert(restore106(&s,w,&l));assert(!memcmp(p,saved+w,sizeof *p));tests++;prior=s;p->gs++;assert(!capture106(&s,w,&l));assert(!memcmp(&s,&prior,sizeof s));p->gs--;invalid++;p->g[0]=2;assert(!capture106(&s,w,&l)&&!memcmp(&s,&prior,sizeof s));invalid++;*p=saved[w];s.slot[w].bytes[r%sizeof(Snapshot106)]^=1;State before=*p;assert(!restore106(&s,w,&l)&&!memcmp(p,&before,sizeof before));s=prior;invalid++;Snapshot106 bad;assert(load72(&s,w,(B72*)&bad,sizeof bad));bad.gems[0]=3;assert(save72(&s,w,(B72*)&bad,sizeof bad,p->gs+p->bs,0));assert(!restore106(&s,w,&l)&&!memcmp(p,&before,sizeof before));s=prior;invalid++;}}printf("%u two-world capture/restore operations; %u invalid states rejected; actual reward tables used\n",tests,invalid);return 0;}
