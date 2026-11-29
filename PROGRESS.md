@@ -1,4 +1,4 @@
-# Classic demake completion — v0.75 lineage / M93
+# Classic demake completion — v0.75 lineage / M94
 
 **51% estimated complete / 49% remaining.** Scope: the released original adventure, all 90 dragonflies, Dragon Realms, eight released adventure levels and Ripto's arena. Expanded Mode is excluded. This is a subjective engineering estimate with an explicit weighted rubric, not a measured fraction of code, assets, or elapsed time. Source availability is tracked independently and earns no level-conversion credit by itself. Host tests are not emulator/hardware verification.
 
@@ -76,3 +76,7 @@ Combat state and flag-index validation added to existing boss controller. 256 si
 ## Milestone 93 — CCC reward integrity
 
 Dialogue commits preserve collected identities and count new quest reward flags, not repeated Give instructions. 768 synthetic transactions, 160 rejected invalid transactions, replay and flag bounds tests passed with sanitizers. MIPS-I object compiled. Original generated script and native integration tests remain pending. No new reward identities or campaign stage credit. See [M93](milestones/m93-reward.md).
+
+## Milestone 94 — Quest buffer ownership
+
+Bind cached/in-flight quest sectors to their staging pointers; reread when a pointer changes and prevent publication into overlapping virtual-address output ranges. 128 synthetic combinations, ASan/UBSan and MIPS-I object compilation passed. Production quest banks and native integration remain pending. See [M94](milestones/m94-quest-buffer.md).
