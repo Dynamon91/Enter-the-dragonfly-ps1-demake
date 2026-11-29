@@ -1,12 +1,14 @@
 # Spyro: Enter the Dragonfly — PS1 demake
 
-**Experimental fan project | Classic development checkpoint M92 | 50.9% estimated completion**
+**Experimental fan project | Classic development checkpoint M93 | 50.9% estimated completion**
 
 ![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-50.9%25-blue)
 
 The goal is to recreate the entire released adventure on the original PlayStation: Dragon Realms, eight adventure worlds, Ripto's arena, 90 dragonflies and all 16 minigames. Target hardware: MIPS R3000A, 2 MiB RAM, 1 MiB VRAM and 512 KiB SPU RAM. An expanded restoration of the originally planned adventure is a separate future scope, not a substitute for the Classic campaign.
 
 ## Latest development
+
+- **M93:** [CCC dialogue reward integrity](milestones/m93-reward.md). 768 synthetic transactions tested; 160 invalid transactions rejected. Existing collected flags preserved, repeated Give events suppressed.
 
 - **M92:** [Ripto combat-state integrity](milestones/m92-boss.md). 256 simulated victories, 152,562 ticks, 12,288 accepted hits; invalid state and flag-index safeguards.
 
@@ -43,7 +45,7 @@ The 50.9% weighted estimate is unchanged: engine 76%, locations 48%, presentatio
 
 ## Source and build requirements
 
-This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M92.
+This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M93.
 
 Reproduce the new host regressions:
 
@@ -57,6 +59,8 @@ cc -O2 -fsanitize=undefined -Isrc -Itests/fixtures tests/test_transition90.c -o 
 /tmp/etd_alias89
 cc -O2 -fsanitize=undefined,address -Isrc tests/test_boss92.c -o /tmp/etd92
 /tmp/etd92
+cc -O2 -fsanitize=undefined,address -Isrc -Itests/fixtures tests/test_reward93.c -o /tmp/etd93
+/tmp/etd93
 ```
 
 Next priorities: recover the missing unified build inputs; integrate the save and animation changes into the native runtime; complete remaining source-driven gameplay, dialogue and audio across every location; verify continuous play on an emulator and real hardware.

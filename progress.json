@@ -43,6 +43,6 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 92,
-  "latest_source_milestone_notes": "M92 Ripto combat-state and flag bounds validation; 256 simulated victories; no native disc."
+  "latest_source_milestone": 93,
+  "latest_source_milestone_notes": "M93 CCC dialogue reward transactions; 768 synthetic cases, no new unique gameplay rewards or native disc."
 }

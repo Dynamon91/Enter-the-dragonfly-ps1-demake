@@ -8,7 +8,7 @@
 #define BUB_ID63 0x700a
 /* Original source flags 200,201,203,205 and conversation rewards 204,206.
  * Count committed source identities, not Give opcode calls. */
-static int dragonfly_count63(const Talk60*t){static const unsigned short flags[]={200,201,203,204,205,206};int n=0;for(int i=0;i<DF_REWARDS63;i++)n+=flag60(t->flags[0],flags[i]);return n;}
+static int dragonfly_count63(const Talk60*t){return caught_count93(t);}
 static int df_visible63(const Talk60*t,int i){const DfPlacement63*d=dfplace63+i;return !flag60(t->flags[0],d->caught)&&(!d->gate||flag60(t->flags[0],d->gate));}
 typedef struct {int x,y,z,vx,vz,ground,life;} Bubble63;
 typedef struct {Bubble63 b[BUB_COUNT63];int tick,mode,cooldown,event,notice,last_count;} Capture63;

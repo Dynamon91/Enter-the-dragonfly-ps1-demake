@@ -14,6 +14,8 @@ int main(void){Talk60 t;reset60(&t);RUN(0,0,4101,4102,4103);assert(flag60(t.flag
   if(a==0)first=(m&2)?4119:!(m&1)?(wait?4104:4101):(m&(1<<7))?4106:4161;
   if(a==1){if(wait&&(m&(1<<10)))first=4110;else if(!(m&1))first=wait?4117:4116;else first=4110,reward=1;}
   if(a==2){if((m&124)==124){first=wait&&(m&(1<<9))?4125:4124;reward=first==4124;}else if(!(m&1))first=wait?4121:4120;else first=wait&&(m&(1<<8))?4123:4122;}
+  /* M93 counts only newly committed quest identities, not Give replays. */
+  if((a==1&&(m&(1<<10)))||(a==2&&(m&(1<<9))))reward=0;
   assert(begin60(&t,a)&&t.line==first);int n=0;while(active60(&t)){assert(++n<=6);advance60(&t);}assert(t.rewards==reward&&!flag60(t.flags[1],905));cases++;
  }
  printf("%d source branch combinations; sequential quest flags and reward checks passed\n",cases);return 0;}
