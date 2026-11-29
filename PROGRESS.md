@@ -100,3 +100,7 @@ Added streaming raw Mode2 Form1 encoder and verified BIN/CUE build wrapper. 4,40
 ## M101 — Full PS2 source conversion
 
 See [M101](milestones/m101-full-ps2-source.md) for actual whole-disc counts and 26 validated resource exports. No gameplay completion credit.
+
+## M103 — Geometry quality
+
+[Checked triangulation and source metadata consistency](milestones/m103-collision.md). 480 polygon tests, all 26 saved manifests and both recovered native discs checked. No gameplay completion credit.

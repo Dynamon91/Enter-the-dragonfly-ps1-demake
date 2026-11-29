@@ -71,3 +71,7 @@ Spyro and Enter the Dragonfly belong to their respective rights holders. This in
 ## M101 — Full PS2 source conversion
 
 [Full-disc extraction and validation results](milestones/m101-full-ps2-source.md). All 26 original gameplay containers processed, not just the earlier prototypes. Source-only geometry candidates, not a playable campaign.
+
+## M103 — Geometry quality
+
+[Collision triangulation and manifest checks](milestones/m103-collision.md). New converter quarantines ambiguous polygons instead of generating invalid collision triangles. Requires original source ISO to regenerate all scenes.
