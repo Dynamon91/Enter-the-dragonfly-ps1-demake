@@ -43,8 +43,8 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 110,
-  "latest_source_milestone_notes": "M110 final GPU/ISA compatibility fixes; limited in-house native execution 356556234 instructions, 94 gameplay frames, two overlays/returns, persisted reward verified, rendering discrepancy and independent emulator remain open.",
+  "latest_source_milestone": 113,
+  "latest_source_milestone_notes": "M113 actual Mednafen developer-EXE smoke test: both levels rendered and returned, selector and Hub input worked, dedicated empty-session card save/load and restart succeeded. GPU, SIO, GP0 packet and NTSC timing fixes. Normal disc boot and full graphics validation pending.",
   "full_ps2_source_conversion": {
     "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
     "files": 103,
@@ -69,14 +69,14 @@
   "current_recovered_gameplay_disc": {
     "locations": 2,
     "fully_verified": 0,
-    "raw_sectors": 6038,
+    "raw_sectors": 6034,
     "existing_files_preserved": 9,
     "patched_executables": 0,
     "developer_return_hook": true,
     "session_reward_identities": 625,
     "session_persistence": true,
     "memory_card": "experimental dedicated card only, host tested, hardware unverified",
-    "emulator_verified": false,
+    "emulator_verified": "partial Mednafen developer-EXE smoke test",
     "automatic_respawn": true,
     "loader_read_calls_before": 550,
     "loader_read_calls_after": 41,
@@ -100,7 +100,13 @@
       "card_reward_retained": true,
       "rendering_verified": false,
       "independent_emulator": false
-    }
+    },
+    "normal_disc_boot_verified": false,
+    "emulator_world_entries": 2,
+    "emulator_world_returns": 2,
+    "card_emulator_empty_session_save_load_restart": true,
+    "card_emulator_nonempty_progress_verified": false,
+    "graphics_accurate": false
   },
   "source_recovery": {
     "archive_parts": 8,

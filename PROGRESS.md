@@ -136,3 +136,7 @@ Two exact executable patches and native resident trampolines tested on 131,072 i
 ## M110 final — ISA-audited native run
 
 Final disc SHA256 480000d4f7fff841789bf6078d762006638ad434d4741b48bde9dd4bd8f8967f. 38549 executable words checked, 94 gameplay frames, two overlay transitions and card reward retained in limited offline harness. Terrain artifacts remain; no independent emulator verification. See [M110](milestones/m110-execution.md).
+
+## M113 — Actual independent emulator smoke test
+
+[Mednafen execution and corrections](milestones/m113-mednafen.md). Two levels enter and return; dedicated empty-session card save/load across restart works. Major graphical errors and normal disc boot remain pending. Overall historical estimate unchanged.

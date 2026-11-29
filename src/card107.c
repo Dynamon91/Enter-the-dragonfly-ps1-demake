@@ -7,7 +7,7 @@
 #define STAT R32(0x1f801044u)
 #define IRQ R32(0x1f801070u)
 static void delay107(unsigned n){while(n--)__asm__ volatile("nop");}
-static void begin107(void*c){(void)c;CTRL=0x40;delay107(100);CTRL=0;R16(0x1f801048u)=0xd;R16(0x1f80104eu)=0x88;IRQ=~128u;CTRL=0x1013;delay107(100);}
+static void begin107(void*c){(void)c;CTRL=0x40;delay107(100);CTRL=0;(void)R8(0x1f801040u);R16(0x1f801048u)=0xd;R16(0x1f80104eu)=0x88;IRQ=~128u;CTRL=0x1013;delay107(100);}
 static void end107(void*c){(void)c;CTRL=0;IRQ=~128u;delay107(200);}
 static int wait107(U72 mask){for(U72 i=0;i<300000u;i++)if(STAT&mask)return 1;return 0;}
 static int byte107(void*c,int v,int ack){(void)c;if(!wait107(1))return -1;R8(0x1f801040u)=v;if(!wait107(2))return -1;int r=R8(0x1f801040u);if(ack){if(!wait107(1u<<9))return -1;for(U72 i=0;i<300000u&&(STAT&128);i++){}if(STAT&128)return -1;CTRL=0x1013;IRQ=~128u;}return r;}

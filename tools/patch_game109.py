@@ -17,5 +17,8 @@ static int update18(''')
     s=s.replace('if(!reset){','if(reset){defeat109=land109=0;}if(!reset&&!defeat109){')
     s=s.replace('if(damage)damage21(&interactions);','') # remove historical debug damage in Hub
     s=s.replace('}}anim_step(&a,','}}if(!p.grounded)land109=0;if(!interactions.health)defeat109=1;if(defeat109){force109(&a,A_DEFEATED,0,0);}else if(!p.grounded&&p.y-p.ground>LONG109&&!(btn&PAD_CROSS)){land109=0;force109(&a,A_LONG_FALL,a.clip==A_LONG_FALL?a.tick+1:0,1);}else if(land109&&p.grounded){force109(&a,A_LONG_LAND,land109++-1,0);if(land109>24)land109=0;}else anim_step(&a,')
+    s=s.replace("static void gp(u32 x){while(!(GP1&(1u<<25))){}GP0=x;}", '#include "gpu113.h"').replace("GP1=0x04000001;","GP1=0x04000002;")
+    s=s.replace("JOY_CTRL=0;delay(40);JOY_MODE", "JOY_CTRL=0x40;delay(40);JOY_CTRL=0;delay(40);(void)JOY_DATA;JOY_MODE")
+    s=s.replace("GP1=0x07042018;","GP1=0x07040010;")
     return s
 if __name__=='__main__':pathlib.Path(sys.argv[2]).write_text(patch(pathlib.Path(sys.argv[1]).read_text(),int(sys.argv[3])))
