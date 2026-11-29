@@ -42,5 +42,7 @@
   "source_flight_locator_points": 233,
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
-  "source_dialogue_scripts_audited": 238
+  "source_dialogue_scripts_audited": 238,
+  "latest_source_milestone": 88,
+  "latest_source_milestone_notes": "M87 save journal and M88 pose-cache optimization; mock/fixture tests only, no new playable disc or completion credit."
 }

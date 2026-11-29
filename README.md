@@ -1,38 +1,50 @@
-# Spyro: Enter the Dragonfly — PS1 demake / expanded vision
+# Spyro: Enter the Dragonfly — PS1 demake
 
-**Work in progress — experimental native PlayStation prototype.**
+**Experimental fan project | Classic development checkpoint M88 | 50.9% estimated completion**
 
-![Shared engine estimate: 71%](https://img.shields.io/badge/shared%20engine%20estimate-71%25-blue)
+![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-50.9%25-blue)
 
-Unofficial fan development project targeting the original PlayStation (MIPS R3000A, GTE, 2 MiB main RAM, 1 MiB VRAM, 512 KiB SPU RAM). Classic Mode aims to reconstruct the released adventure; Expanded Mode explores the originally ambitious vision with separately labeled new designs.
+The goal is to recreate the entire released adventure on the original PlayStation: Dragon Realms, eight adventure worlds, Ripto's arena, 90 dragonflies and all 16 minigames. Target hardware: MIPS R3000A, 2 MiB RAM, 1 MiB VRAM and 512 KiB SPU RAM. An expanded restoration of the originally planned adventure is a separate future scope, not a substitute for the Classic campaign.
 
-## Current priority — Classic adventure first (v0.50)
+## Latest development
 
-Expanded content is deferred until the original adventure is complete. The original v0.37 hub/Dojo build remains the baseline; v0.38–0.49 workprint labs are separate diagnostics. The new generic terrain recovery tool is ready for real-source validation when the original PS2 ISO or full v0.37 archive is recovered. See [Classic v0.50 technical notes](milestones/v0.50/TECHNICAL.md).
+- **M88:** [NPC pose-cache optimization](milestones/m88-pose-cache.md). 124,416 cold/warm synthetic blend cases passed with unchanged decoded values; 11.82% fewer cold-case decompressions across the exhaustive test.
+- **M87:** [Save journal optimization](milestones/m87-save-io.md). 1,662 to 998 mock frame reads per save; all 332 interrupted-write positions preserve the previous committed state in the test.
+- Earlier milestones: [progress report](PROGRESS.md), [asset restoration notes](ASSET_RESTORATION.md), [history](milestones/history).
+- Active branch: [classic-v0.75](https://github.com/Dynamon91/Enter-the-dragonfly-ps1-demake/tree/classic-v0.75). The branch name identifies the development lineage, not a new playable release.
 
-## v0.37 — Lossless animation optimization
+## Campaign status
+
+| Measure | Current evidence |
+|---|---:|
+| Source location containers available historically | 10/10 |
+| Historical native location prototypes | 10/10 |
+| Reward identities exercised across earlier milestones | 37/90 |
+| Reward identities represented | 38/90 |
+| Fully verified continuous locations | 0/10 |
+| Native minigames completed and verified | 0/16 |
+| Emulator / real hardware verification | Pending |
+
+The 50.9% weighted estimate is unchanged: engine 76%, locations 48%, presentation 35%, verification 20%. It is not a verified playable completion percentage. Prior source evidence includes 13 decoded flight paths, 233 locator points and a three-form Ripto combat prototype. The original portal scripts, remaining rewards and quests, complete minigames, cinematics, original audio and permanent memory-card integration remain incomplete.
+
+## Historical development preview
 
 ![v0.37 decoded character poses and memory comparison](docs/screenshots/v0.37.png)
 
-*Host C-decoded pose data and source-derived reference rasterization, not an emulator screenshot.*
+*Historical host C-decoded pose data and source-derived reference rasterization, not an emulator screenshot or M88 preview.*
 
-- Lossless grouped bit packing preserves all 245 Spyro matrix frames and 36 NPC samples exactly; 1,200 random frame seeks and blend transitions verified.
-- Same eight-frame matrix checkpoint interval; two cached NPC samples per character. No added runtime CD reads or reduced animation sampling.
-- Native MIPS-I compilation passed; 1,798,352 bytes linked RAM, 102,192 bytes before reserved stack (99.8 KiB, up from 33.4 KiB).
-- Six new and 21 inherited selected tests passed, 27 total. Both ZIP archives validated.
-- Existing dialogue, quest logic, enemy poses and textures retained.
-- 90 Classic / 120 Expanded ledger slots; [proposed campaign registry](campaign33.json) contains 26 adventure levels, four homeworlds and five boss encounters.
+## Source and build requirements
 
-Both modes share the current Dojo prototype. The codec trades additional integer decoding operations for reduced resident memory; real PS1 decoder cost and frame rate are unmeasured. No new levels, boss encounters or abilities in this revision. The percentage is an engineering estimate, not playable campaign completion. Emulator and physical hardware execution remain unverified.
+This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87 or M88.
 
-## Source checkpoint
+Reproduce the new host regressions:
 
-See [technical notes](milestones/v0.37/TECHNICAL.md), [compression report](milestones/v0.37/pack_report.json), [memory report](milestones/v0.37/report37.json), [test results](milestones/v0.37/test_results.txt), [archive checksums](milestones/v0.37/ARCHIVES.md) and [historical milestones](milestones/history).
+```sh
+cc -O2 -Isrc tests/test_save87.c -o /tmp/etd_save87
+/tmp/etd_save87
+python3 tests/test_pose88.py
+```
 
-This is a source archive, not a standalone buildable checkout. Generated proprietary asset banks, intermediate builds, executables and disc images remain separate. Build with locally converted assets and the local PS2 source disc.
-
-## Next work
-
-Kite animation, exact quest triggers, original voice playback, ice breath, portal transitions, released Ripto fight and separately identified expanded content packs.
+Next priorities: recover the missing unified build inputs; integrate the save and animation changes into the native runtime; complete remaining source-driven gameplay, dialogue and audio across every location; verify continuous play on an emulator and real hardware.
 
 Spyro and Enter the Dragonfly belong to their respective rights holders. This independent project is not affiliated with them.

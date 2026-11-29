@@ -1,4 +1,4 @@
-# Classic demake completion — v0.75
+# Classic demake completion — v0.75 lineage / M88
 
 **51% estimated complete / 49% remaining.** Scope: the released original adventure, all 90 dragonflies, Dragon Realms, eight released adventure levels and Ripto's arena. Expanded Mode is excluded. This is a subjective engineering estimate with an explicit weighted rubric, not a measured fraction of code, assets, or elapsed time. Source availability is tracked independently and earns no level-conversion credit by itself. Host tests are not emulator/hardware verification.
 
@@ -52,3 +52,7 @@ Six additional worlds have source-model and flag-based bubble capture. 23 source
 
 ## v0.75 boss and flight integration
 Three original Ripto body forms, source shield health/vulnerabilities, reconstructed fight timings and attacks; full three-phase host victory. 14 source animation curve payloads (16632 keys), 24 unresolved; not integrated. All 13 source locator chains across six worlds decoded, 233 points; native flight controller two circuits per route tested. Interception tests catch 22/23 placed dragonflies in those worlds, including both previously floor-blocked identities at later points in their routes; one gate remains locked. 37/90 rewards exercised across current and earlier milestones; 38 represented. Source audit covers 26 containers, 533 actor definitions and 238 dialogue scripts, with 88 award branches including 27 minigame branches. No native minigame mechanics, new general enemy AI, or permanent saves added. No emulator executable available.
+
+## Milestones 87–88 — stability and performance
+
+M87 avoids redundant journal scans in the card backend (40% fewer mock frame reads per save, 332 interruption cases passed). M88 deduplicates repeated NPC pose decompression requests (124,416 cold/warm synthetic blend cases passed; 11.82% fewer decompressions across cold cases). No new campaign stage, original asset validation, native disc, or hardware credit. See [M87](milestones/m87-save-io.md) and [M88](milestones/m88-pose-cache.md). The estimate remains 50.9%.
