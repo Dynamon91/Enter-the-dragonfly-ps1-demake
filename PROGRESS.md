@@ -124,3 +124,7 @@ Two exact executable patches and native resident trampolines tested on 131,072 i
 ## M108 — Respawn and loading optimization
 
 [Details](milestones/m108-respawn.md). 512 death checkpoint/restore scenarios, 996 read/corruption cases; 92.4% fewer native CD read calls (not elapsed time). Two existing environments only; full campaign estimate unchanged.
+
+## M109 — Original source recovered; falling and defeat animations
+
+[Details](milestones/m109-source-fall.md). Full PS2 source and M29 source archive recovered. Both native overlays recompiled; 2604 vertical cases, 48 real collision-edge component cases, 291 animation palettes and 6038 disc sectors checked. Full emulator unavailable. Original eight additional locations remain unintegrated. Historical estimate unchanged.

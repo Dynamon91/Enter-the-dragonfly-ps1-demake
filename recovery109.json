@@ -1,0 +1,56 @@
+{
+  "parts": [
+    {
+      "name": "Spyro Enter the Dragonfly Definitive Edition 1.2.1.zip.001",
+      "bytes": 104857600,
+      "sha256": "d600bc0390f6946b8c5b13847e9b4d16d34b8925e91df638dc9db1dd41be1221"
+    },
+    {
+      "name": "Spyro Enter the Dragonfly Definitive Edition 1.2.1.zip.002",
+      "bytes": 104857600,
+      "sha256": "b96babc1245dcc640618d1f52c0c907926370d4bf7350bb541ef746f55eb8335"
+    },
+    {
+      "name": "Spyro Enter the Dragonfly Definitive Edition 1.2.1.zip.003",
+      "bytes": 104857600,
+      "sha256": "33fd423758878b5466b16480b4dcb6f05d103daa405f74082c106c4b9249def4"
+    },
+    {
+      "name": "Spyro Enter the Dragonfly Definitive Edition 1.2.1.zip.004",
+      "bytes": 104857600,
+      "sha256": "115e7772da36936e00efdf27840d38dfef962c061481c9630167abbd45b37fef"
+    },
+    {
+      "name": "Spyro Enter the Dragonfly Definitive Edition 1.2.1.zip.005",
+      "bytes": 104857600,
+      "sha256": "4bca73afef1aa3221a31b702e7ebf5b90fe580714a4c0552ce06bc88c5dd5387"
+    },
+    {
+      "name": "Spyro Enter the Dragonfly Definitive Edition 1.2.1.zip.006",
+      "bytes": 104857600,
+      "sha256": "0cfe2d43b21defef5693f171ed6d99cc83970b3c3489c2b1069484965b7335e8"
+    },
+    {
+      "name": "Spyro Enter the Dragonfly Definitive Edition 1.2.1.zip.007",
+      "bytes": 104857600,
+      "sha256": "bf9205b2203d1e8488066b2bf6973ea9830e6d9ff4e8ad1c400472067b46007c"
+    },
+    {
+      "name": "Spyro Enter the Dragonfly Definitive Edition 1.2.1.zip.008",
+      "bytes": 75591895,
+      "sha256": "c804db2e3ea1cf42c0655371164bd1d44deabd351bd41d99ac0e18723de60b1d"
+    }
+  ],
+  "source_iso": {
+    "name": "Spyro Enter the Dragonfly Definitive Edition 1.2.1.iso",
+    "bytes": 1423341568,
+    "sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05"
+  },
+  "native_source_archive": {
+    "name": "spyro_etd_psx_m29.zip",
+    "bytes": 157394998,
+    "sha256": "1119f93587c53738f1c686ad2330b03b9e660fda23ca520adc14b80dab09b7bf"
+  },
+  "iso_files_verified": 103,
+  "source_kind": "user-supplied Definitive Edition 1.2.1 modified disc; not verified retail"
+}

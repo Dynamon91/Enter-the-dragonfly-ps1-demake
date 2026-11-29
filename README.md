@@ -95,3 +95,7 @@ Spyro and Enter the Dragonfly belong to their respective rights holders. This in
 ## M108 — Automatic respawn and batched loading
 
 [Build and tests](milestones/m108-respawn.md). Zero-health reload retaining collectible/enemy flags in both recovered levels; CD read calls reduced from 500 to 38 across two overlay loads. Native linked disc, hardware/emulator unverified.
+
+## M109 — Original source recovery and animated falling/defeat
+
+[Source recovery and rebuild instructions](milestones/m109-source-fall.md). Exact eight-part source checksums in [recovery109.json](recovery109.json). Recompiled both recovered gameplay overlays with falling/landing/defeat using original source clips; emulator execution unverified. Eight remaining campaign locations and sixteen minigames still need integration.
