@@ -43,6 +43,6 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 97,
-  "latest_source_milestone_notes": "M97 linked native resident developer selector, ten-volume logical packer, 3520 navigation cases; actual child volumes and emulator verification missing."
+  "latest_source_milestone": 98,
+  "latest_source_milestone_notes": "M98 raw Mode2 Form1 BIN/CUE packer, deterministic 128-sector diagnostic disc, sector and loader regressions; no gameplay volumes or emulator verification."
 }
