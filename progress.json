@@ -44,7 +44,7 @@
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
   "latest_source_milestone": 110,
-  "latest_source_milestone_notes": "M110 selector GPU FIFO mode corrected; in-house HLE instruction/MMIO smoke test executed both overlays and returned twice. Independent DuckStation unavailable on Linux host (provided Windows executable).",
+  "latest_source_milestone_notes": "M110 final GPU/ISA compatibility fixes; limited in-house native execution 356556234 instructions, 94 gameplay frames, two overlays/returns, persisted reward verified, rendering discrepancy and independent emulator remain open.",
   "full_ps2_source_conversion": {
     "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
     "files": 103,
@@ -90,6 +90,16 @@
       "gameplay_frames": 94,
       "cd_reads": 903,
       "mock_card_writes": 2
+    },
+    "offline_native_smoke": {
+      "instructions": 356556234,
+      "frames": 94,
+      "worlds": 2,
+      "returns": 2,
+      "isa_words": 38549,
+      "card_reward_retained": true,
+      "rendering_verified": false,
+      "independent_emulator": false
     }
   },
   "source_recovery": {

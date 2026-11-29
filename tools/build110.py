@@ -5,6 +5,7 @@ Use tools/rig109.py and recovered tools/animation09.py/pack_rig11.py to regenera
 import argparse, pathlib, hashlib, struct, subprocess, shutil, tempfile, re, json, zlib
 import build97 as b
 from patch_game109 import patch
+from audit_isa110 import audit
 ROOT=pathlib.Path(__file__).resolve().parents[1];S=2048;EXPECTED='1dd70564ffbc3d4abfae961e32653356fe8b5c3a8645f623db5ce9cd058c823d';NAMES=(b'ETD_POOL.EXE;1',b'ETD_NINJ.EXE;1')
 FLAGS='--target=mipsel-none-elf -march=mips1 -mno-check-zero-division -mabi=32 -msoft-float -mno-abicalls -fno-pic -G0 -ffreestanding -fno-builtin -fno-stack-protector -O2'.split()
 def sha(x):return hashlib.sha256(x).hexdigest()
@@ -28,7 +29,7 @@ def compile_overlay(m29,rig,o,w):
  game=o/'game109.c';game.write_text(patch((old/'play29.c' if w else src/'play24.c').read_text(),w));objs=[]
  for p in (game,src/'dynamic13_start.s',src/'cd17.c',src/('sector27.c' if w else 'sector23.c'),src/'resident17.c'):
   obj=o/(p.stem+'.o');run('clang',*FLAGS,'-I'+str(o),'-I'+str(ROOT/'src'),'-I'+str(src),'-c',p,'-o',obj);objs.append(obj)
- elf=o/'game.elf';run('ld.lld','-m','elf32ltsmip','-T',src/'dynamic13.ld',*objs,'-o',elf);payload=o/'game.payload';run('llvm-objcopy','-O','binary',elf,payload)
+ script=o/'dynamic110.ld';script.write_text((src/'dynamic13.ld').read_text().replace('.text : {','.text : { FILL(0);'));elf=o/'game.elf';run('ld.lld','-m','elf32ltsmip','-T',script,*objs,'-o',elf);print(f'ISA audit world {w}: {audit(elf)} words',flush=True);payload=o/'game.payload';run('llvm-objcopy','-O','binary',elf,payload)
  data=payload.read_bytes();syms={line.split()[-1]:int(line.split()[0],16) for line in subprocess.check_output(['nm','-n',str(elf)],text=True).splitlines() if len(line.split())==3}
  tables={'gemvalues20':(193 if w else 290,'dojo_g107' if w else 'hub_g107')};
  if w:tables['basketvalue29']=(90,'dojo_b107')
@@ -39,9 +40,9 @@ def compile_overlay(m29,rig,o,w):
 
 def loader(t,rows,total):
  (t/'volume97_data.h').write_text('#define DISC97_SECTORS %du\nstatic const Volume78 volume97[10]={\n'%total+''.join('{%du,%du,0x%08xu,"%s"},\n'%r for r in rows)+'};\n');objs=[]
- for n in ('loader109.s','cd17.c','loader_transfer108.c','selector108.c','snapshot109.c','card107.c'):
+ for n in ('loader109.s','cd17.c','loader_transfer108.c','selector110.c','snapshot109.c','card107.c'):
   o=t/(n+'.o');run('clang',*FLAGS,'-I'+str(ROOT/'src'),'-I'+str(t),'-c',ROOT/'src'/n,'-o',o);objs.append(o)
- elf=t/'selector.elf';run('ld.lld','-m','elf32ltsmip','-T',ROOT/'src/loader109.ld',*objs,'-o',elf);payload=t/'loader.payload';run('llvm-objcopy','-O','binary',elf,payload);return exe(payload.read_bytes(),0x801e0000)
+ script=t/'loader110.ld';script.write_text((ROOT/'src/loader109.ld').read_text().replace('.text : {','.text : { FILL(0);'));elf=t/'selector.elf';run('ld.lld','-m','elf32ltsmip','-T',script,*objs,'-o',elf);print(f'ISA audit resident: {audit(elf)} words',flush=True);payload=t/'loader.payload';run('llvm-objcopy','-O','binary',elf,payload);return exe(payload.read_bytes(),0x801e0000)
 
 def build(m29,rig,out):
  out=out.resolve();out.mkdir(parents=True,exist_ok=False);source=m29/'build_m29/play/ETD_PSX_M29.bin';raw=source.read_bytes();assert sha(raw)==EXPECTED
