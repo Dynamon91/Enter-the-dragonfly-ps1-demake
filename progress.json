@@ -43,6 +43,6 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 94,
-  "latest_source_milestone_notes": "M94 quest sector staging ownership; 128 synthetic combinations, ASan/UBSan and MIPS-I object compile; no native disc."
+  "latest_source_milestone": 95,
+  "latest_source_milestone_notes": "M95 shared project-ID ledger and quest physical RAM overlap safeguards; 10/10 portable runs passed; exact full-source archive recovery pending."
 }

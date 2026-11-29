@@ -1,4 +1,4 @@
-# Classic demake completion — v0.75 lineage / M94
+# Classic demake completion — v0.75 lineage / M95
 
 **51% estimated complete / 49% remaining.** Scope: the released original adventure, all 90 dragonflies, Dragon Realms, eight released adventure levels and Ripto's arena. Expanded Mode is excluded. This is a subjective engineering estimate with an explicit weighted rubric, not a measured fraction of code, assets, or elapsed time. Source availability is tracked independently and earns no level-conversion credit by itself. Host tests are not emulator/hardware verification.
 
@@ -80,3 +80,7 @@ Dialogue commits preserve collected identities and count new quest reward flags,
 ## Milestone 94 — Quest buffer ownership
 
 Bind cached/in-flight quest sectors to their staging pointers; reread when a pointer changes and prevent publication into overlapping virtual-address output ranges. 128 synthetic combinations, ASan/UBSan and MIPS-I object compilation passed. Production quest banks and native integration remain pending. See [M94](milestones/m94-quest-buffer.md).
+
+## Milestone 95 — Cross-system integration checks
+
+Shared ledger mutation and workprint gate validation, physical quest-output RAM overlap checks, and a consolidated ten-run UBSan regression suite passed. Native archive recovery scans found 0/2 exact historical archives. See [M95](milestones/m95-cross-system.md). No new gameplay or native disc credit; estimate remains 50.9%.

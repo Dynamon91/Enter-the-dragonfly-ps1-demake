@@ -1,6 +1,7 @@
 #ifndef ETD_QUEST_IO83_H
 #define ETD_QUEST_IO83_H
 #include <stdint.h>
+#include "cd_bus80.h"
 #include "campaign_quest_vm.h"
 #include "qtext_crc83.h"
 /* Single-sector quest fetcher. Mount only before use or when no ticket is
@@ -18,7 +19,7 @@ static inline int q83_tick(QuestIo83*q,uint8_t*stage,const QuestOps83*o){int r;i
 case Q83_QUEUE:if(!stage)return 0;r=o->begin(o->ctx,q->lba,1,stage);if(r<0)goto fault;if(r>0){q->valid=0;q->owner=stage;q->reads++;q->phase=Q83_READ;}return 0;
 case Q83_READ:case Q83_DRAIN:r=o->poll(o->ctx);if(r<0)goto fault;if(!r)return 0;if(q->phase==Q83_DRAIN){q->owner=0;q->phase=Q83_IDLE;return 0;}if(q->owner!=stage||!stage){q->owner=0;q->phase=Q83_QUEUE;return 0;}q->phase=Q83_READY;q->cached=q->lba;q->valid=1;return 1;case Q83_FAULT:return -1;default:return 0;}fault:q->valid=0;q->owner=0;q->phase=Q83_FAULT;return -1;}
 static inline int q83_owned(const QuestIo83*q,const uint8_t*p,unsigned kind){return q&&p&&q->phase==Q83_READY&&q->valid&&q->owner==p&&q->kind==kind&&q->cached==q->lba;}
-static inline int q83_overlap(const void*a,unsigned an,const void*b,unsigned bn){uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<an:x-y<bn;}
+static inline int q83_overlap(const void*a,unsigned an,const void*b,unsigned bn){return b80_overlap(a,an,b,bn);}
 static inline int q83_text(const QuestIo83*q,const uint8_t*p,char*out,unsigned cap){if(!q83_owned(q,p,1)||!out||!cap||q83_overlap(p,2048,out,cap))return 0;unsigned n=p[6]|(unsigned)p[7]<<8;int ix=cq_text_index(q->id);if(ix<0||cq_crc(p,2048)!=qtext_crc83[ix])return 0;if(p[0]!='E'||p[1]!='T'||p[2]!='T'||p[3]!='1'||(p[4]|(unsigned)p[5]<<8)!=q->id||n>2040)return 0;for(unsigned i=0;i<n;i++)if(!p[8+i])return 0;if(n>=cap)n=cap-1;for(unsigned i=0;i<n;i++)out[i]=(char)p[8+i];out[n]=0;return 1;}
 static inline int q83_program(const QuestIo83*q,const uint8_t*p,uint8_t*record,CqVm*v){if(!q83_owned(q,p,0)||!record||!v||q83_overlap(p,2048,record,2048)||q83_overlap(p,2048,v,sizeof *v)||q83_overlap(record,2048,v,sizeof *v))return 0;CqVm test;if(!cq_open(&test,p,q->id))return 0;for(unsigned i=0;i<2048;i++)record[i]=p[i];*v=test;v->record=record;return 1;}
 static inline void q83_release(QuestIo83*q,int valid){if(q&&q->phase==Q83_READY){q->phase=Q83_IDLE;if(!valid){q->valid=0;q->owner=0;}}}

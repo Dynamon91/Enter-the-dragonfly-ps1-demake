@@ -1,0 +1,27 @@
+== test_save87  ==
+Two-valid-copy save: 998 frame reads, 332 frame writes
+332/332 interrupted frame writes preserve last committed state
+Read failure, corrupt empty-pair and invalid snapshot checks passed
+== test_cd89  ==
+Four-channel scheduling: 16 bursts, one physical owner, foreground read and terminal reuse passed
+== test_cd89 -DETD_B80_TEST_PSX_RAM ==
+13824 cross-channel alias cases, 8640 conflicts blocked, 48 mirror boundary checks passed
+== test_transition90  ==
+4097 lengths: one-shot, split-stream and arbitrary-seed CRC match reference
+1440 ordered request pairs, 10 same-world restore requests and invalid-state checks passed
+1111 gate combinations, spatial boundaries and corrupt/over-cap ledger checks passed
+== test_flight91  ==
+131072 equivalent movement steps, 19974 waypoint arrivals; reference divisions 333294, optimized-path divisions 89633
+Malformed route, invalid index, extreme position, overflow and activation/reset tests passed
+== test_boss92  ==
+256 victories, 12288 accepted hits, 152562 ticks, 140274 rejected attacks; victory immutable
+18 invalid state cases, 1088 flag indices and null checks passed
+== test_reward93  ==
+768 transactions, 192 new award events, 160 invalid transactions blocked; replay and 1088 flag indices passed
+== test_quest94  ==
+128 cache/retry/cancel combinations; in-flight buffer migration, busy controller, fault, wrong-buffer and output-alias checks passed
+== test_progress95  ==
+256 complete ledger permutations, 53760 reward attempts, 526 corrupt states rejected without mutation
+== test_quest_alias95 -DETD_B80_TEST_PSX_RAM ==
+1152 quest-output alias comparisons, 576 overlapping physical spans rejected
+10/10 checkpoint regression runs passed

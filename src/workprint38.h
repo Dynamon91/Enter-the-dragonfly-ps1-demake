@@ -30,6 +30,7 @@ static const WpGate38 wp_level_gates38[WP38_LEVELS]={
 static const WpGate38 wp_boss_gates38[WP38_BOSSES]={{30,0},{60,1},{80,3},{95,7},{110,15}};
 static int wp_check38(const Progress33*p,const WpReady38*a,int kind,int id){
  WpGate38 g;
+ if(!progress_valid95(p)||!a)return WP38_INVALID;
  if(kind==WP38_LEVEL){if(id<0||id>=WP38_LEVELS)return WP38_INVALID;if(!p->mode&&id>8)return WP38_MODE;g=wp_level_gates38[id];}
  else if(kind==WP38_BOSS){if(id<0||id>=WP38_BOSSES)return WP38_INVALID;if(!p->mode&&id!=2)return WP38_MODE;g=wp_boss_gates38[id];}
  else return WP38_INVALID;
@@ -60,6 +61,7 @@ static int wp_finish38(WpRoute38*r,Progress33*p,const WpReady38*a,int loaded){
 static int wp_defeat38(WpRoute38*r,Progress33*p){
  if(r->pending)return WP38_BUSY;
  if(r->current_kind!=WP38_BOSS)return WP38_NOT_IN_BOSS;
+ if(!progress_valid95(p))return WP38_INVALID;
  return progress_boss33(p,r->current_id)?WP38_OK:WP38_ALREADY_WON;
 }
 static int wp_return38(WpRoute38*r,const Progress33*p,const WpReady38*a){

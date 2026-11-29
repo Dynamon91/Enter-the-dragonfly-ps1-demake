@@ -1,12 +1,14 @@
 # Spyro: Enter the Dragonfly — PS1 demake
 
-**Experimental fan project | Classic development checkpoint M94 | 50.9% estimated completion**
+**Experimental fan project | Classic development checkpoint M95 | 50.9% estimated completion**
 
 ![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-50.9%25-blue)
 
 The goal is to recreate the entire released adventure on the original PlayStation: Dragon Realms, eight adventure worlds, Ripto's arena, 90 dragonflies and all 16 minigames. Target hardware: MIPS R3000A, 2 MiB RAM, 1 MiB VRAM and 512 KiB SPU RAM. An expanded restoration of the originally planned adventure is a separate future scope, not a substitute for the Classic campaign.
 
 ## Latest development
+
+- **M95:** [Cross-system integration checks](milestones/m95-cross-system.md). 10/10 portable regression runs passed; 53,760 ledger attempts and 1,152 quest RAM alias comparisons. Historical source recovery helper added.
 
 - **M94:** [Quest sector buffer ownership](milestones/m94-quest-buffer.md). 128 cache/retry/cancellation combinations tested; changed staging buffers trigger fresh reads and stale output is rejected.
 
@@ -47,24 +49,13 @@ The 50.9% weighted estimate is unchanged: engine 76%, locations 48%, presentatio
 
 ## Source and build requirements
 
-This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M94.
+This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M95.
 
-Reproduce the new host regressions:
+Reproduce the available checkpoint regressions and locate the historical native source archives:
 
 ```sh
-cc -O2 -Isrc tests/test_save87.c -o /tmp/etd_save87
-/tmp/etd_save87
-python3 tests/test_pose88.py
-cc -O2 -DETD_B80_TEST_PSX_RAM -Isrc tests/test_cd89.c -o /tmp/etd_alias89
-cc -O2 -fsanitize=undefined -Isrc -Itests/fixtures tests/test_transition90.c -o /tmp/etd90
-/tmp/etd90
-/tmp/etd_alias89
-cc -O2 -fsanitize=undefined,address -Isrc tests/test_boss92.c -o /tmp/etd92
-/tmp/etd92
-cc -O2 -fsanitize=undefined,address -Isrc -Itests/fixtures tests/test_reward93.c -o /tmp/etd93
-/tmp/etd93
-cc -O2 -g -fsanitize=undefined,address -fno-omit-frame-pointer -Isrc -Itests/fixtures tests/test_quest94.c -o /tmp/etd94
-/tmp/etd94
+python3 tools/regression95.py
+python3 tools/recover_native95.py /path/to/downloads
 ```
 
 Next priorities: recover the missing unified build inputs; integrate the save and animation changes into the native runtime; complete remaining source-driven gameplay, dialogue and audio across every location; verify continuous play on an emulator and real hardware.
