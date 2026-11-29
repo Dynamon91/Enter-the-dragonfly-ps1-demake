@@ -43,8 +43,8 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 109,
-  "latest_source_milestone_notes": "M109 exact original PS2 archive and M29 source recovered; source-recompiled Hub/Dojo with swept falling, defeat and long-fall/landing/defeated animations. Native disc and component tests passed; full emulator unavailable.",
+  "latest_source_milestone": 110,
+  "latest_source_milestone_notes": "M110 selector GPU FIFO mode corrected; in-house HLE instruction/MMIO smoke test executed both overlays and returned twice. Independent DuckStation unavailable on Linux host (provided Windows executable).",
   "full_ps2_source_conversion": {
     "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
     "files": 103,
@@ -82,7 +82,15 @@
     "loader_read_calls_after": 41,
     "source_recompiled_executables": 2,
     "falling_death": true,
-    "original_animation_clips_added": 3
+    "original_animation_clips_added": 3,
+    "internal_hle_smoke_test": {
+      "instructions": 356556234,
+      "world_entries": 2,
+      "returns": 2,
+      "gameplay_frames": 94,
+      "cd_reads": 903,
+      "mock_card_writes": 2
+    }
   },
   "source_recovery": {
     "archive_parts": 8,

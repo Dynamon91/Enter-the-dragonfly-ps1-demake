@@ -128,3 +128,7 @@ Two exact executable patches and native resident trampolines tested on 131,072 i
 ## M109 — Original source recovered; falling and defeat animations
 
 [Details](milestones/m109-source-fall.md). Full PS2 source and M29 source archive recovered. Both native overlays recompiled; 2604 vertical cases, 48 real collision-edge component cases, 291 animation palettes and 6038 disc sectors checked. Full emulator unavailable. Original eight additional locations remain unintegrated. Historical estimate unchanged.
+
+## M110 — Native execution smoke test
+
+[GPU selector fix and internal execution results](milestones/m110-execution.md). No independent emulator verification.
