@@ -1,4 +1,4 @@
-# Classic demake completion — v0.75 lineage / M88
+# Classic demake completion — v0.75 lineage / M89
 
 **51% estimated complete / 49% remaining.** Scope: the released original adventure, all 90 dragonflies, Dragon Realms, eight released adventure levels and Ripto's arena. Expanded Mode is excluded. This is a subjective engineering estimate with an explicit weighted rubric, not a measured fraction of code, assets, or elapsed time. Source availability is tracked independently and earns no level-conversion credit by itself. Host tests are not emulator/hardware verification.
 
@@ -56,3 +56,7 @@ Three original Ripto body forms, source shield health/vulnerabilities, reconstru
 ## Milestones 87–88 — stability and performance
 
 M87 avoids redundant journal scans in the card backend (40% fewer mock frame reads per save, 332 interruption cases passed). M88 deduplicates repeated NPC pose decompression requests (124,416 cold/warm synthetic blend cases passed; 11.82% fewer decompressions across cold cases). No new campaign stage, original asset validation, native disc, or hardware credit. See [M87](milestones/m87-save-io.md) and [M88](milestones/m88-pose-cache.md). The estimate remains 50.9%.
+
+## Milestone 89 — CD streaming buffer ownership
+
+Shared CD bus checks physical main-RAM aliases, preventing overlapping music, terrain, voice and quest destination reservations. 13,824 cross-channel cases, 8,640 conflicts blocked, ordinary scheduler regression and MIPS-I object compilation passed. No native disc or new campaign credit. See [M89](milestones/m89-cd-ram.md).

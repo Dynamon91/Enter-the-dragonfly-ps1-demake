@@ -1,12 +1,14 @@
 # Spyro: Enter the Dragonfly — PS1 demake
 
-**Experimental fan project | Classic development checkpoint M88 | 50.9% estimated completion**
+**Experimental fan project | Classic development checkpoint M89 | 50.9% estimated completion**
 
 ![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-50.9%25-blue)
 
 The goal is to recreate the entire released adventure on the original PlayStation: Dragon Realms, eight adventure worlds, Ripto's arena, 90 dragonflies and all 16 minigames. Target hardware: MIPS R3000A, 2 MiB RAM, 1 MiB VRAM and 512 KiB SPU RAM. An expanded restoration of the originally planned adventure is a separate future scope, not a substitute for the Classic campaign.
 
 ## Latest development
+
+- **M89:** [CD streaming physical RAM ownership](milestones/m89-cd-ram.md). 13,824 cross-channel alias cases tested; 8,640 conflicts blocked, normal scheduler and MIPS-I object compilation passed.
 
 - **M88:** [NPC pose-cache optimization](milestones/m88-pose-cache.md). 124,416 cold/warm synthetic blend cases passed with unchanged decoded values; 11.82% fewer cold-case decompressions across the exhaustive test.
 - **M87:** [Save journal optimization](milestones/m87-save-io.md). 1,662 to 998 mock frame reads per save; all 332 interrupted-write positions preserve the previous committed state in the test.
@@ -35,7 +37,7 @@ The 50.9% weighted estimate is unchanged: engine 76%, locations 48%, presentatio
 
 ## Source and build requirements
 
-This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87 or M88.
+This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M89.
 
 Reproduce the new host regressions:
 
@@ -43,6 +45,8 @@ Reproduce the new host regressions:
 cc -O2 -Isrc tests/test_save87.c -o /tmp/etd_save87
 /tmp/etd_save87
 python3 tests/test_pose88.py
+cc -O2 -DETD_B80_TEST_PSX_RAM -Isrc tests/test_cd89.c -o /tmp/etd_alias89
+/tmp/etd_alias89
 ```
 
 Next priorities: recover the missing unified build inputs; integrate the save and animation changes into the native runtime; complete remaining source-driven gameplay, dialogue and audio across every location; verify continuous play on an emulator and real hardware.
