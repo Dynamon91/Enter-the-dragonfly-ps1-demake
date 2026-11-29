@@ -17,7 +17,7 @@ typedef struct {void*ctx;J76Read read;J76Write write;} Journal76;
 typedef struct {U72 seq,world,visited,crc;} J76Meta;
 static void j76_put(B72*p,U72 v){for(U72 i=0;i<4;i++)p[i]=(B72)(v>>(8*i));}
 static void j76_zero(B72*p,U72 n){for(U72 i=0;i<n;i++)p[i]=0;}
-static U72 j76_crc(U72 c,const B72*p,U72 n){while(n--){c^=*p++;for(unsigned j=0;j<8;j++)c=(c>>1)^(0xedb88320u&-(c&1u));}return c;}
+static U72 j76_crc(U72 c,const B72*p,U72 n){return crc72_update(c,p,n);}
 static int j76_later(U72 a,U72 b){U72 d=a-b;return d&&d<0x80000000u;}
 static int j76_session_ok(const Session72*s){if(s->magic!=SESSION72_MAGIC||s->world>=LEVEL72_COUNT||(s->visited>>LEVEL72_COUNT))return 0;U72 n=0;for(U72 w=0;w<LEVEL72_COUNT;w++){const Slot72*t=s->slot+w;if(t->size){if(!valid72(t))return 0;n+=t->flies;}}return n<=90;}
 static void j76_pack(const Slot72*s,U72 frame,B72*p){j76_zero(p,J76_FRAME);if(!s->size)return;if(!frame){j76_put(p,s->size);j76_put(p+4,s->crc);j76_put(p+8,s->gems);j76_put(p+12,s->flies);}U72 start=frame*J76_FRAME;for(U72 i=0;i<J76_FRAME;i++){U72 k=start+i;if(k>=16&&k-16<s->size)p[i]=s->bytes[k-16];}}

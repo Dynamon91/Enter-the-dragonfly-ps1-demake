@@ -1,12 +1,14 @@
 # Spyro: Enter the Dragonfly — PS1 demake
 
-**Experimental fan project | Classic development checkpoint M89 | 50.9% estimated completion**
+**Experimental fan project | Classic development checkpoint M90 | 50.9% estimated completion**
 
 ![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-50.9%25-blue)
 
 The goal is to recreate the entire released adventure on the original PlayStation: Dragon Realms, eight adventure worlds, Ripto's arena, 90 dragonflies and all 16 minigames. Target hardware: MIPS R3000A, 2 MiB RAM, 1 MiB VRAM and 512 KiB SPU RAM. An expanded restoration of the originally planned adventure is a separate future scope, not a substitute for the Classic campaign.
 
 ## Latest development
+
+- **M90:** [Portal and progression integrity](milestones/m90-portal-integrity.md). 1,440 ordered transition request pairs, 1,111 gate/count cases, 4,097 CRC lengths and 332 interrupted-save cases passed.
 
 - **M89:** [CD streaming physical RAM ownership](milestones/m89-cd-ram.md). 13,824 cross-channel alias cases tested; 8,640 conflicts blocked, normal scheduler and MIPS-I object compilation passed.
 
@@ -37,7 +39,7 @@ The 50.9% weighted estimate is unchanged: engine 76%, locations 48%, presentatio
 
 ## Source and build requirements
 
-This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M89.
+This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M90.
 
 Reproduce the new host regressions:
 
@@ -46,6 +48,8 @@ cc -O2 -Isrc tests/test_save87.c -o /tmp/etd_save87
 /tmp/etd_save87
 python3 tests/test_pose88.py
 cc -O2 -DETD_B80_TEST_PSX_RAM -Isrc tests/test_cd89.c -o /tmp/etd_alias89
+cc -O2 -fsanitize=undefined -Isrc -Itests/fixtures tests/test_transition90.c -o /tmp/etd90
+/tmp/etd90
 /tmp/etd_alias89
 ```
 

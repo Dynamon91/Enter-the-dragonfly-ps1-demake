@@ -13,7 +13,10 @@ typedef unsigned int U72;typedef unsigned char B72;
 typedef struct {U72 size,crc,gems,flies;B72 bytes[SLOT72_SIZE];} Slot72;
 typedef struct {U72 magic,world,base,sectors,visited;Slot72 slot[LEVEL72_COUNT];U72 requested,arrival;} Session72;
 #define SESSION72 ((Session72*)SESSION72_ADDR)
-static U72 crc72(const B72*p,U72 n){U72 c=~0u;while(n--){c^=*p++;for(int j=0;j<8;j++)c=(c>>1)^(0xedb88320u&-(c&1));}return ~c;}
+/* Same reflected CRC-32 polynomial and on-card format; two nibble steps per byte. */
+static const U72 crc72_table[16]={0x00000000u,0x1db71064u,0x3b6e20c8u,0x26d930acu,0x76dc4190u,0x6b6b51f4u,0x4db26158u,0x5005713cu,0xedb88320u,0xf00f9344u,0xd6d6a3e8u,0xcb61b38cu,0x9b64c2b0u,0x86d3d2d4u,0xa00ae278u,0xbdbdf21cu};
+static inline U72 crc72_update(U72 c,const B72*p,U72 n){while(n--){c^=*p++;c=(c>>4)^crc72_table[c&15u];c=(c>>4)^crc72_table[c&15u];}return c;}
+static U72 crc72(const B72*p,U72 n){return ~crc72_update(~0u,p,n);}
 static void clear72(Session72*s){volatile B72*p=(volatile B72*)s;for(U72 i=0;i<sizeof *s;i++)p[i]=0;s->magic=SESSION72_MAGIC;}
 static int valid72(const Slot72*s){return s->size&&s->size<=SLOT72_SIZE&&s->gems<=20000&&s->flies<=90&&(crc72(s->bytes,s->size)^s->gems*0x9e3779b9u^s->flies*0x85ebca6bu^s->size)==s->crc;}
 static int save72(Session72*s,U72 w,const B72*p,U72 n,U72 gems,U72 flies){if(s->magic!=SESSION72_MAGIC||w>=LEVEL72_COUNT||!n||n>SLOT72_SIZE||gems>20000||flies>90)return 0;Slot72*d=s->slot+w;d->size=0;for(U72 i=0;i<n;i++)d->bytes[i]=p[i];d->crc=crc72(d->bytes,n)^gems*0x9e3779b9u^flies*0x85ebca6bu^n;d->gems=gems;d->flies=flies;d->size=n;return 1;}

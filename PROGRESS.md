@@ -1,4 +1,4 @@
-# Classic demake completion — v0.75 lineage / M89
+# Classic demake completion — v0.75 lineage / M90
 
 **51% estimated complete / 49% remaining.** Scope: the released original adventure, all 90 dragonflies, Dragon Realms, eight released adventure levels and Ripto's arena. Expanded Mode is excluded. This is a subjective engineering estimate with an explicit weighted rubric, not a measured fraction of code, assets, or elapsed time. Source availability is tracked independently and earns no level-conversion credit by itself. Host tests are not emulator/hardware verification.
 
@@ -60,3 +60,7 @@ M87 avoids redundant journal scans in the card backend (40% fewer mock frame rea
 ## Milestone 89 — CD streaming buffer ownership
 
 Shared CD bus checks physical main-RAM aliases, preventing overlapping music, terrain, voice and quest destination reservations. 13,824 cross-channel cases, 8,640 conflicts blocked, ordinary scheduler regression and MIPS-I object compilation passed. No native disc or new campaign credit. See [M89](milestones/m89-cd-ram.md).
+
+## Milestone 90 — Portal and progression integrity
+
+First valid travel request wins; repeated request is idempotent. Preserved same-world restore path. Added gate total bounds, safe proximity arithmetic and format-compatible nibble CRC. 1,440 ordered transition pairs, 1,111 gate/count checks, 4,097 CRC lengths and M87 save regressions passed; MIPS-I object compiled. Fixture portal coordinates are not production data. No new native disc or campaign stage credit. See [M90](milestones/m90-portal-integrity.md).
