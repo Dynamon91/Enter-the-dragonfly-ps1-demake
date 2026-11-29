@@ -108,3 +108,7 @@ See [M101](milestones/m101-full-ps2-source.md) for actual whole-disc counts and 
 ## M104 — Two-location gameplay disc
 
 [Native shared boot disc with recovered gameplay](milestones/m104-gameplay-disc.md). Both actual executable payloads verified by host loader, original assets preserved. Eight other locations and all minigames still require current build integration. Overall estimate unchanged.
+
+## M105 — In-game return to selector
+
+Two exact executable patches and native resident trampolines tested on 131,072 input paths. [M105 details](milestones/m105-return.md). Shared developer travel, not original portals; no additional campaign completion credit.

@@ -79,3 +79,7 @@ Spyro and Enter the Dragonfly belong to their respective rights holders. This in
 ## M104 — Two-location gameplay disc
 
 [Rebuild and validation instructions](milestones/m104-gameplay-disc.md). Native selector plus two recovered gameplay executables and original asset banks, retaining all original file LBAs. Requires the exact recovered M29 disc input. Not a full campaign or emulator-tested release.
+
+## M105 — In-game return to selector
+
+[Build and test instructions](milestones/m105-return.md). Select + Start returns to the shared developer selector from either recovered level; original Start-only reset preserved. No emulator verification, new levels or persistent progress.
