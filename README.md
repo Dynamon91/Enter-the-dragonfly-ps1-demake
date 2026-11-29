@@ -91,3 +91,7 @@ Spyro and Enter the Dragonfly belong to their respective rights holders. This in
 ## M107 — Experimental memory-card saves
 
 [Build and test instructions](milestones/m107-memory-card.md). L1 saves, R1 loads from a dedicated slot-1 card created by tools/card107.py. Do not use existing personal save cards. Native linked disc; serial timing and emulator execution remain unverified.
+
+## M108 — Automatic respawn and batched loading
+
+[Build and tests](milestones/m108-respawn.md). Zero-health reload retaining collectible/enemy flags in both recovered levels; CD read calls reduced from 500 to 38 across two overlay loads. Native linked disc, hardware/emulator unverified.

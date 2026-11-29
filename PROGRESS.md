@@ -120,3 +120,7 @@ Two exact executable patches and native resident trampolines tested on 131,072 i
 ## M107 — Persistent save integration
 
 [Experimental dedicated memory-card save](milestones/m107-memory-card.md). 256 journal round trips, 128 simulated interrupted writes and 2048 scripted protocol cases. Native disc produced; no emulator/hardware validation or new location completion credit.
+
+## M108 — Respawn and loading optimization
+
+[Details](milestones/m108-respawn.md). 512 death checkpoint/restore scenarios, 996 read/corruption cases; 92.4% fewer native CD read calls (not elapsed time). Two existing environments only; full campaign estimate unchanged.

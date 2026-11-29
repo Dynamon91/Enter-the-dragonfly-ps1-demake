@@ -43,8 +43,8 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 107,
-  "latest_source_milestone_notes": "M107 native experimental manual dedicated memory-card persistence, 256 journal round trips, 128 torn writes, 2048 scripted serial exchanges. Actual hardware/emulator execution unverified.",
+  "latest_source_milestone": 108,
+  "latest_source_milestone_notes": "M108 zero-health respawn checkpoints and 16-sector native loading batches; 512 respawn cases, 3072 rejections, 996 loader faults and 131328 hook paths tested. No actual emulator.",
   "full_ps2_source_conversion": {
     "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
     "files": 103,
@@ -69,13 +69,16 @@
   "current_recovered_gameplay_disc": {
     "locations": 2,
     "fully_verified": 0,
-    "raw_sectors": 5491,
+    "raw_sectors": 5492,
     "existing_files_preserved": 9,
     "patched_executables": 2,
     "developer_return_hook": true,
     "session_reward_identities": 625,
     "session_persistence": true,
     "memory_card": "experimental dedicated card only, host tested, hardware unverified",
-    "emulator_verified": false
+    "emulator_verified": false,
+    "automatic_respawn": true,
+    "loader_read_calls_before": 500,
+    "loader_read_calls_after": 38
   }
 }
