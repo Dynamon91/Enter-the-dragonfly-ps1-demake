@@ -88,3 +88,7 @@ Shared ledger mutation and workprint gate validation, physical quest-output RAM 
 ## Milestone 96 — Resident overlay transfer
 
 Added checked resident overlay transfer with actual CD17 and launch72 interfaces. 100 synthetic world-pair transfers, 600 read failures and 400 sector corruption cases passed. MIPS-I object compiled; M95 regressions 10/10 passed. Complete selector and original volume inputs still missing. See [M96](milestones/m96-loader.md).
+
+## Milestone 97 — Resident selector and packaging
+
+Native resident selector now links with M96 transfer code. 16 KiB diagnostic EXE, fixed return vector, 25,700 bytes resident headroom; 3,520 navigation cases and ten-volume synthetic packaging verified. Real child volumes remain missing. See [M97](milestones/m97-selector.md).

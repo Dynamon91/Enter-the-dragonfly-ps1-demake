@@ -1,12 +1,14 @@
 # Spyro: Enter the Dragonfly — PS1 demake
 
-**Experimental fan project | Classic development checkpoint M96 | 50.9% estimated completion**
+**Experimental fan project | Classic development checkpoint M97 | 50.9% estimated completion**
 
 ![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-50.9%25-blue)
 
 The goal is to recreate the entire released adventure on the original PlayStation: Dragon Realms, eight adventure worlds, Ripto's arena, 90 dragonflies and all 16 minigames. Target hardware: MIPS R3000A, 2 MiB RAM, 1 MiB VRAM and 512 KiB SPU RAM. An expanded restoration of the originally planned adventure is a separate future scope, not a substitute for the Classic campaign.
 
 ## Latest development
+
+- **M97:** [Linked resident developer selector and disc packer](milestones/m97-selector.md). Native MIPS-I EXE linked, 3,520 navigation cases passed, deterministic ten-volume synthetic packaging verified.
 
 - **M96:** [Resident overlay transfer](milestones/m96-loader.md). 100 ordered world transfers, 600 read failures and 400 corruption cases tested; native loader entry point compiled to MIPS-I.
 
@@ -51,7 +53,7 @@ The 50.9% weighted estimate is unchanged: engine 76%, locations 48%, presentatio
 
 ## Source and build requirements
 
-This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M96.
+This repository includes a linked developer-selector build path but is not a self-contained playable campaign. Run `python3 tools/build97.py out --diagnostic` to build the resident selector without gameplay volumes. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M97.
 
 Reproduce the available checkpoint regressions and locate the historical native source archives:
 
