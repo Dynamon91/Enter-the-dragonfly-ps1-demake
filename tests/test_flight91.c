@@ -1,0 +1,11 @@
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+#include "flight75.h"
+static unsigned divisions,optimized;
+static int ref(Flight75*f,int i){const int*r=routes75[i];if(!f->active){f->p[0]=dfplace63[i].x;f->p[1]=dfplace63[i].y;f->p[2]=dfplace63[i].z;f->next=r[2];f->active=1;}const int*p=routepoints75[r[0]+f->next];int d[3],max=0;for(int j=0;j<3;j++){d[j]=p[j]-f->p[j];int a=d[j]<0?-d[j]:d[j];if(a>max)max=a;}if(max<=r[3]){for(int j=0;j<3;j++)f->p[j]=p[j];f->next=(f->next+1)%r[1];return 1;}for(int j=0;j<3;j++){divisions++;if(d[j]&&d[j]!=max&&d[j]!=-max)optimized++;f->p[j]+=d[j]*r[3]/max;}return 0;}
+static int equal(const Flight75*a,const Flight75*b){return a->next==b->next&&a->active==b->active&&!memcmp(a->p,b->p,sizeof a->p);}
+int main(void){unsigned arrivals=0,steps=0;for(int i=0;i<2;i++)for(int speed=1;speed<=64;speed++){routes75[i][3]=speed;Flight75 a={0},b={0};for(int j=0;j<1024;j++){int r=ref(&b,i);assert(flight_move75(&a,i)==r&&equal(&a,&b));arrivals+=r;steps++;}}
+ printf("%u equivalent movement steps, %u waypoint arrivals; reference divisions %u, optimized-path divisions %u\n",steps,arrivals,divisions,optimized);
+ assert(optimized<divisions);Flight75 f={{0,0,0},0,1},old=f;int original[5];memcpy(original,routes75[0],sizeof original);int bad[8][2]={{0,-1},{0,8},{1,9},{1,0},{2,-1},{2,4},{3,0},{4,-1}};for(int i=0;i<8;i++){memcpy(routes75[0],original,sizeof original);routes75[0][bad[i][0]]=bad[i][1];assert(!flight_move75(&f,0)&&equal(&f,&old));}memcpy(routes75[0],original,sizeof original);assert(!flight_move75(&f,-1)&&!flight_move75(&f,3)&&!flight_move75(&f,2)&&equal(&f,&old));f.next=4;old=f;assert(!flight_move75(&f,0)&&equal(&f,&old));f.next=0;f.p[0]=INT_MIN;old=f;assert(!flight_move75(&f,0)&&equal(&f,&old));f.p[0]=0;f.p[1]=0;f.p[2]=0;old=f;routepoints75[0][0]=INT_MAX;routepoints75[0][1]=INT_MAX-1;routes75[0][3]=64;assert(!flight_move75(&f,0)&&equal(&f,&old));routepoints75[0][0]=100;routepoints75[0][1]=0;
+ flight_reset75();flight_tick75(0,INT_MAX,INT_MIN);assert(!flight75[0].active);flight_tick75(0,0,0);assert(flight75[0].active);int p[3]={0};flight_pos75(0,p);assert(p[0]==64);flight_reset75();flight_pos75(0,p);assert(p[0]==0);puts("Malformed route, invalid index, extreme position, overflow and activation/reset tests passed");return 0;}

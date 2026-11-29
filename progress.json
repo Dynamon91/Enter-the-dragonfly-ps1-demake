@@ -43,6 +43,6 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 90,
-  "latest_source_milestone_notes": "M90 portal-request integrity, bounded gate totals, save-compatible CRC optimization and regression tests; generated native inputs still missing."
+  "latest_source_milestone": 91,
+  "latest_source_milestone_notes": "M91 dragonfly flight controller validation and division reduction; 131072 fixture steps, MIPS-I object compile, no native disc."
 }

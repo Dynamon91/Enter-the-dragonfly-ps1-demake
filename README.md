@@ -1,12 +1,14 @@
 # Spyro: Enter the Dragonfly — PS1 demake
 
-**Experimental fan project | Classic development checkpoint M90 | 50.9% estimated completion**
+**Experimental fan project | Classic development checkpoint M91 | 50.9% estimated completion**
 
 ![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-50.9%25-blue)
 
 The goal is to recreate the entire released adventure on the original PlayStation: Dragon Realms, eight adventure worlds, Ripto's arena, 90 dragonflies and all 16 minigames. Target hardware: MIPS R3000A, 2 MiB RAM, 1 MiB VRAM and 512 KiB SPU RAM. An expanded restoration of the originally planned adventure is a separate future scope, not a substitute for the Classic campaign.
 
 ## Latest development
+
+- **M91:** [Dragonfly flight movement optimization](milestones/m91-flight.md). 131,072 equivalent fixture movement steps, 19,974 arrivals; 73.1% fewer division operations in the tested workload.
 
 - **M90:** [Portal and progression integrity](milestones/m90-portal-integrity.md). 1,440 ordered transition request pairs, 1,111 gate/count cases, 4,097 CRC lengths and 332 interrupted-save cases passed.
 
@@ -39,7 +41,7 @@ The 50.9% weighted estimate is unchanged: engine 76%, locations 48%, presentatio
 
 ## Source and build requirements
 
-This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M90.
+This repository is a source checkpoint, not a self-contained playable build. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M91.
 
 Reproduce the new host regressions:
 

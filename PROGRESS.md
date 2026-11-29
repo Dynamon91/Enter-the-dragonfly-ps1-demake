@@ -1,4 +1,4 @@
-# Classic demake completion — v0.75 lineage / M90
+# Classic demake completion — v0.75 lineage / M91
 
 **51% estimated complete / 49% remaining.** Scope: the released original adventure, all 90 dragonflies, Dragon Realms, eight released adventure levels and Ripto's arena. Expanded Mode is excluded. This is a subjective engineering estimate with an explicit weighted rubric, not a measured fraction of code, assets, or elapsed time. Source availability is tracked independently and earns no level-conversion credit by itself. Host tests are not emulator/hardware verification.
 
@@ -64,3 +64,7 @@ Shared CD bus checks physical main-RAM aliases, preventing overlapping music, te
 ## Milestone 90 — Portal and progression integrity
 
 First valid travel request wins; repeated request is idempotent. Preserved same-world restore path. Added gate total bounds, safe proximity arithmetic and format-compatible nibble CRC. 1,440 ordered transition pairs, 1,111 gate/count checks, 4,097 CRC lengths and M87 save regressions passed; MIPS-I object compiled. Fixture portal coordinates are not production data. No new native disc or campaign stage credit. See [M90](milestones/m90-portal-integrity.md).
+
+## Milestone 91 — Dragonfly flight movement
+
+Existing flight controller avoids dominant/zero-axis divisions and validates route indices and ranges before movement. 131,072 fixture steps and 19,974 waypoint arrivals match the prior algorithm; 333,294 to 89,633 division operations in the synthetic workload. UBSan and MIPS-I object compilation passed. Original routes, native timing and actual gameplay verification remain pending. No campaign stage credit. See [M91](milestones/m91-flight.md).
