@@ -96,3 +96,7 @@ Native resident selector now links with M96 transfer code. 16 KiB diagnostic EXE
 ## Milestone 98 — Raw disc generation
 
 Added streaming raw Mode2 Form1 encoder and verified BIN/CUE build wrapper. 4,402 sector tests, 410 reference comparisons, 19 corruption cases and M96/M97 regressions passed. Diagnostic 128-sector disc built twice identically, no gameplay volumes or emulator verification. See [M98](milestones/m98-raw-disc.md).
+
+## M101 — Full PS2 source conversion
+
+See [M101](milestones/m101-full-ps2-source.md) for actual whole-disc counts and 26 validated resource exports. No gameplay completion credit.

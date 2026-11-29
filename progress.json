@@ -43,6 +43,27 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 99,
-  "latest_source_milestone_notes": "M99 recovered original PS2 source image and M29 native archive; 10 location and 16 minigame containers located; 7 M29 host tests rerun successfully. Unified build not recovered."
+  "latest_source_milestone": 101,
+  "latest_source_milestone_notes": "Full supplied PS2 disc audited; 26/26 campaign and minigame geometry exports validated against source bytes; world assembly and native gameplay pending.",
+  "full_ps2_source_conversion": {
+    "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
+    "files": 103,
+    "containers": 64,
+    "records": 24324,
+    "unique_record_hashes": 7558,
+    "unique_vag_hashes": 3411,
+    "scene_containers": 26,
+    "campaign_containers": 10,
+    "minigame_containers": 16,
+    "selected_shapes": 20233,
+    "matched_shapes": 15603,
+    "duplicate_shapes": 2206,
+    "unmatched_shapes": 2424,
+    "render_vertices": 3237049,
+    "render_triangles": 2074478,
+    "collision_polygons": 83036,
+    "collision_triangles": 118847,
+    "source_validation_passed": 26,
+    "playable": false
+  }
 }

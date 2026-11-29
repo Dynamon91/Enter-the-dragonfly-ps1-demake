@@ -67,3 +67,7 @@ python3 tools/recover_native95.py /path/to/downloads
 Next priorities: recover the missing unified build inputs; integrate the save and animation changes into the native runtime; complete remaining source-driven gameplay, dialogue and audio across every location; verify continuous play on an emulator and real hardware.
 
 Spyro and Enter the Dragonfly belong to their respective rights holders. This independent project is not affiliated with them.
+
+## M101 — Full PS2 source conversion
+
+[Full-disc extraction and validation results](milestones/m101-full-ps2-source.md). All 26 original gameplay containers processed, not just the earlier prototypes. Source-only geometry candidates, not a playable campaign.

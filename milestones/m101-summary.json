@@ -1,0 +1,21 @@
+{
+  "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
+  "files": 103,
+  "containers": 64,
+  "records": 24324,
+  "unique_record_hashes": 7558,
+  "unique_vag_hashes": 3411,
+  "scene_containers": 26,
+  "campaign_containers": 10,
+  "minigame_containers": 16,
+  "selected_shapes": 20233,
+  "matched_shapes": 15603,
+  "duplicate_shapes": 2206,
+  "unmatched_shapes": 2424,
+  "render_vertices": 3237049,
+  "render_triangles": 2074478,
+  "collision_polygons": 83036,
+  "collision_triangles": 118847,
+  "source_validation_passed": 26,
+  "playable": false
+}
