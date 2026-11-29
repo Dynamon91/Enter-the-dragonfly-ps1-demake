@@ -116,3 +116,7 @@ Two exact executable patches and native resident trampolines tested on 131,072 i
 ## M106 — Session progress
 
 625 reward/enemy identities tracked across two recovered levels; 1024 host capture/restore operations, 2048 invalid-state checks, 131136 linked trampoline paths. [M106 details](milestones/m106-session-progress.md). Eight worlds and sixteen minigames still absent from current disc; historical estimate unchanged.
+
+## M107 — Persistent save integration
+
+[Experimental dedicated memory-card save](milestones/m107-memory-card.md). 256 journal round trips, 128 simulated interrupted writes and 2048 scripted protocol cases. Native disc produced; no emulator/hardware validation or new location completion credit.

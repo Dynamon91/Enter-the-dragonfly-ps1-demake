@@ -87,3 +87,7 @@ Spyro and Enter the Dragonfly belong to their respective rights holders. This in
 ## M106 — Session progression
 
 [Build and verification](milestones/m106-session-progress.md). Select + Start retains collected gems, consumed baskets and defeated Dojo enemies across developer level switching within one session. Native linked disc; not memory-card saving or emulator verification.
+
+## M107 — Experimental memory-card saves
+
+[Build and test instructions](milestones/m107-memory-card.md). L1 saves, R1 loads from a dedicated slot-1 card created by tools/card107.py. Do not use existing personal save cards. Native linked disc; serial timing and emulator execution remain unverified.
