@@ -75,3 +75,7 @@ Spyro and Enter the Dragonfly belong to their respective rights holders. This in
 ## M103 — Geometry quality
 
 [Collision triangulation and manifest checks](milestones/m103-collision.md). New converter quarantines ambiguous polygons instead of generating invalid collision triangles. Requires original source ISO to regenerate all scenes.
+
+## M104 — Two-location gameplay disc
+
+[Rebuild and validation instructions](milestones/m104-gameplay-disc.md). Native selector plus two recovered gameplay executables and original asset banks, retaining all original file LBAs. Requires the exact recovered M29 disc input. Not a full campaign or emulator-tested release.

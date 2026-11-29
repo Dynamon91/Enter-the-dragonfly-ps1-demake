@@ -104,3 +104,7 @@ See [M101](milestones/m101-full-ps2-source.md) for actual whole-disc counts and 
 ## M103 — Geometry quality
 
 [Checked triangulation and source metadata consistency](milestones/m103-collision.md). 480 polygon tests, all 26 saved manifests and both recovered native discs checked. No gameplay completion credit.
+
+## M104 — Two-location gameplay disc
+
+[Native shared boot disc with recovered gameplay](milestones/m104-gameplay-disc.md). Both actual executable payloads verified by host loader, original assets preserved. Eight other locations and all minigames still require current build integration. Overall estimate unchanged.

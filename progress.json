@@ -43,8 +43,8 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 103,
-  "latest_source_milestone_notes": "M103 checked collision polygon triangulation; 480 polygon cases, all 26 saved manifests and 9237 recovered disc sectors checked; no full asset rerun.",
+  "latest_source_milestone": 104,
+  "latest_source_milestone_notes": "M104 native shared boot disc contains two recovered actual gameplay executables, 5485 raw sectors checked, 494 executable payload sectors compared, 20 fault tests passed; no emulator execution or new gameplay.",
   "full_ps2_source_conversion": {
     "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
     "files": 103,
@@ -65,5 +65,12 @@
     "collision_triangles": 118847,
     "source_validation_passed": 26,
     "playable": false
+  },
+  "current_recovered_gameplay_disc": {
+    "locations": 2,
+    "fully_verified": 0,
+    "raw_sectors": 5485,
+    "existing_files_preserved": 11,
+    "emulator_verified": false
   }
 }

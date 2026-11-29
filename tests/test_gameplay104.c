@@ -1,0 +1,11 @@
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "loader_transfer96.h"
+#include "volume97_data.h"
+static Session72 session,prior;
+static unsigned char destination[WORLD72_LIMIT-WORLD72_LOAD], scratch[2048];
+typedef struct {FILE *file; unsigned reads,fail,corrupt;} Reader;
+static int read_sector(void *ctx,U72 lba,B72 *p){Reader *r=ctx;if(++r->reads==r->fail)return 0;if(fseek(r->file,(long)lba*2352+24,SEEK_SET)||fread(p,1,2048,r->file)!=2048)return 0;if(r->reads==r->corrupt)p[777]^=128;return 1;}
+int main(int argc,char **argv){assert(argc==2);FILE *file=fopen(argv[1],"rb");assert(file);Reader r={file,0,0,0};Disc78 d={read_sector,&r,DISC97_SECTORS};unsigned errors=0,verified=0;for(unsigned w=0;w<2;w++){Extent78 e;assert(locate96(&d,volume97+w,scratch,&e));unsigned n=e.bytes/2048;unsigned crc=crcpart78(~0u,scratch,2048);clear72(&session);session.requested=w+1;prior=session;r.reads=0;assert(transfer96(&session,&d,volume97+w,w,scratch,destination,sizeof destination));assert(r.reads==n+2&&session.world==w&&session.requested==0&&session.visited==(1u<<w));for(unsigned i=1;i<n;i++){assert(read_sector(&r,e.lba+i,scratch));assert(!memcmp(scratch,destination+(i-1)*2048,2048));crc=crcpart78(crc,scratch,2048);verified++;}assert(~crc==volume97[w].crc);unsigned points[]={1,2,3,4,3+(n-1)/2,n+2};for(unsigned i=0;i<6;i++){session=prior;r=(Reader){file,0,points[i],0};assert(!transfer96(&session,&d,volume97+w,w,scratch,destination,sizeof destination));assert(!memcmp(&session,&prior,sizeof session));errors++;}for(unsigned i=2;i<6;i++){session=prior;r=(Reader){file,0,0,points[i]};assert(!transfer96(&session,&d,volume97+w,w,scratch,destination,sizeof destination));assert(!memcmp(&session,&prior,sizeof session));errors++;}r=(Reader){file,0,0,0};printf("World %u: %u executable sectors, CRC and full copied payload verified\n",w,n);}for(unsigned w=2;w<10;w++){session=prior;r.reads=0;assert(!transfer96(&session,&d,volume97+w,w,scratch,destination,sizeof destination));assert(!r.reads&&!memcmp(&session,&prior,sizeof session));}printf("%u real payload sectors compared, %u injected failures rejected, eight absent worlds blocked\n",verified,errors);fclose(file);return 0;}
