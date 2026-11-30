@@ -43,8 +43,8 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 117,
-  "latest_source_milestone_notes": "M117 adds an asset-independent ASan/UBSan host regression for the M116 selector and conservative culler: 30,000 AABBs, 224,102 conservatively visible samples, zero sampled false-negatives, all 64 headings and five planes covered. No gameplay credit. Validation is re-scored to 25% to reflect the partial independent Mednafen developer-EXE smoke tests in M113–M116; full boot, campaign and hardware remain unverified.",
+  "latest_source_milestone": 118,
+  "latest_source_milestone_notes": "M118 builds an 8,699-sector three-world PS1 BIN/CUE candidate (Dragon Realms, Dragonfly Dojo, Crop Circle Country). Three overlays pass resident loader host transfer/CRC tests; all nine CCC EXE/data files pass ISO17 lookup and byte comparison; CCC SELECT+START return hook is statically linked to menu72 at 0x801e1d1c. Seven worlds remain unavailable in the current disc. No emulator verification or new location-stage credit; weighted estimate remains 51.4%.",
   "full_ps2_source_conversion": {
     "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
     "files": 103,
@@ -64,23 +64,29 @@
     "collision_polygons": 83036,
     "collision_triangles": 118847,
     "source_validation_passed": 26,
-    "playable": false
+    "playable": false,
+    "extracted_files": 68,
+    "references": 56866,
+    "vag_records": 6666,
+    "unique_audio_payload_bytes": 254741328,
+    "unique_audio_duration_seconds": 20291.995,
+    "missing_disc_banks": 0
   },
   "current_recovered_gameplay_disc": {
-    "locations": 2,
+    "locations": 3,
     "fully_verified": 0,
-    "raw_sectors": 6036,
+    "raw_sectors": 8699,
     "existing_files_preserved": 9,
     "patched_executables": 0,
     "developer_return_hook": true,
     "session_reward_identities": 625,
     "session_persistence": true,
     "memory_card": "experimental dedicated card only, host tested, hardware unverified",
-    "emulator_verified": "partial Mednafen developer EXE entry, movement, return",
+    "emulator_verified": "Partial Mednafen developer-EXE entry, movement and return in Hub and Dojo only; M118 CCC and integrated three-world image unverified.",
     "automatic_respawn": true,
     "loader_read_calls_before": 550,
     "loader_read_calls_after": 41,
-    "source_recompiled_executables": 2,
+    "source_recompiled_executables": 3,
     "falling_death": true,
     "original_animation_clips_added": 3,
     "internal_hle_smoke_test": {
@@ -118,7 +124,31 @@
     "spawn_resident_sectors": {
       "hub": 9,
       "dojo": 17
-    }
+    },
+    "candidate_worlds_ready": [
+      "Dragon Realms",
+      "Dragonfly Dojo",
+      "Crop Circle Country"
+    ],
+    "candidate_worlds_unavailable": [
+      "Luau Island",
+      "Cloud 9",
+      "Monkey Monastery",
+      "Honey Marsh",
+      "Thieves Den",
+      "Jurassic Jungle",
+      "Ripto Arena"
+    ],
+    "current_build_sha256": "44570fbc9affeee02fdc8076dd54eecda10d3d25fdb4ed8c879101a93e323eee",
+    "ccc_overlay_bytes": 741376,
+    "ccc_overlay_isa_words": 26789,
+    "resident_isa_words": 6293,
+    "resident_menu72_address": "0x801e1d1c",
+    "ccc_return_combo": "SELECT+START",
+    "ccc_data_files_added": 8,
+    "ccc_iso_files_verified": 9,
+    "ccc_return_hook_emulator_verified": false,
+    "m118_emulator_verified": false
   },
   "source_recovery": {
     "archive_parts": 8,
@@ -128,6 +158,35 @@
     "full_m29_source_recovered": true
   },
   "latest_quality_gate": {
+    "milestone": 118,
+    "scope": "three-world resident overlay transfer and CCC ISO file lookup host tests; no emulator execution",
+    "worlds_loaded": 3,
+    "payload_sectors_verified": 903,
+    "read_corruption_failures_rejected": 1818,
+    "naive_cd_read_calls": 912,
+    "batched_cd_read_calls": 67,
+    "absent_world_slots_blocked": 7,
+    "ccc_iso_files_found": 9,
+    "ccc_files_byte_equal": 9,
+    "ccc_overlay_isa_words": 26789,
+    "resident_isa_words": 6293,
+    "ccc_return_hook_static_address": "0x801e1d1c",
+    "sanitizers": [
+      "UBSan"
+    ],
+    "emulator_or_hardware_verification": false,
+    "campaign_completion_credit": false
+  },
+  "voice_mapping_scan118": {
+    "scope": "10 main location CNKs only; excludes cinematic and minigame dialogue",
+    "script_records": 131,
+    "unique_voice_ids": 158,
+    "matched_voice_ids": 133,
+    "unmatched_voice_ids": 25,
+    "ccc_selected_npc_voice_payloads": 23,
+    "ccc_selected_npc_voice_candidates": 25
+  },
+  "previous_quality_gate_m117": {
     "milestone": 117,
     "scope": "asset-independent host regression; no production gameplay code changed",
     "test_cases": 10,

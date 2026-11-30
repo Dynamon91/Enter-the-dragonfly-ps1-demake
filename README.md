@@ -1,12 +1,14 @@
 # Spyro: Enter the Dragonfly — PS1 demake
 
-**Experimental fan project | Classic development checkpoint M117 | 51.4% estimated completion**
+**Experimental fan project | Classic development checkpoint M118 | 51.4% estimated completion**
 
 ![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-51.4%25-blue)
 
 The goal is to recreate the entire released adventure on the original PlayStation: Dragon Realms, eight adventure worlds, Ripto's arena, 90 dragonflies and all 16 minigames. Target hardware: MIPS R3000A, 2 MiB RAM, 1 MiB VRAM and 512 KiB SPU RAM. An expanded restoration of the originally planned adventure is a separate future scope, not a substitute for the Classic campaign.
 
 ## Latest development
+
+- **M118:** [Three-world integration candidate](milestones/M118.md). Dragon Realms, Dragonfly Dojo and Crop Circle Country are now selectable in the current PS1 BIN/CUE candidate. All three overlays pass resident-loader host tests; all nine CCC files are found and byte-identical. CCC returns to the selector on SELECT + START, statically linked to the resident menu. Seven locations remain unavailable in this build; no M118 emulator verification has been performed. See the [M118 documentation bundle](milestones/m118-docs.zip) and [builder/test codekit](milestones/m118-codekit.zip).
 
 - **M117:** [Conservative visibility and adaptive-residency regression gate](milestones/m117-culling-validation.md). Ten asset-independent host tests compile the exact M116 selector/culler headers; 30,000 randomized AABBs across all 64 camera headings, 224,102 conservatively visible vertex samples, zero sampled false-negatives, and clean ASan/UBSan runs. Test-only milestone; no new gameplay content.
 
@@ -27,13 +29,14 @@ The goal is to recreate the entire released adventure on the original PlayStatio
 |---|---:|
 | Source location containers available historically | 10/10 |
 | Historical native location prototypes | 10/10 |
+| Current M118 integrated selector entries | 3/10 (7 unavailable) |
 | Reward identities exercised across earlier milestones | 37/90 |
 | Reward identities represented | 38/90 |
 | Fully verified continuous locations | 0/10 |
 | Native minigames completed and verified | 0/16 |
-| Emulator / real hardware verification | Partial Mednafen developer-EXE smoke test in Hub and Dojo; full boot, campaign playthrough and real hardware pending |
+| Emulator / real hardware verification | Partial Mednafen developer-EXE smoke test in Hub and Dojo; M118 CCC path is host/static-tested only; full boot, campaign playthrough and real hardware pending |
 
-The 51.4% weighted estimate is a subjective engineering estimate, not a verified playable completion percentage: engine 76%, locations 48%, presentation 35%, validation 25%. The validation score gives limited credit to the independent Mednafen developer-EXE smoke tests in Hub and Dojo (entry, movement and return); it does not claim normal BIOS-only disc boot, a full campaign playthrough or real-hardware verification. Prior source evidence includes 13 decoded flight paths, 233 locator points and a three-form Ripto combat prototype. Original portal scripts, remaining rewards and quests, complete minigames, cinematics, original audio and permanent memory-card integration remain incomplete.
+The 51.4% weighted estimate is a subjective engineering estimate, not a verified playable completion percentage: engine 76%, locations 48%, presentation 35%, validation 25%. The validation score gives limited credit to the independent Mednafen developer-EXE smoke tests in Hub and Dojo (entry, movement and return); M118 adds host-only validation for the third overlay and does not claim CCC emulator execution, normal BIOS-only disc boot, a full campaign playthrough or real-hardware verification. Prior source evidence includes 13 decoded flight paths, 233 locator points and a three-form Ripto combat prototype. Original portal scripts, remaining rewards and quests, complete minigames, cinematics, original audio and permanent memory-card integration remain incomplete.
 
 ## Historical development preview
 
@@ -43,7 +46,7 @@ The 51.4% weighted estimate is a subjective engineering estimate, not a verified
 
 ## Source and build requirements
 
-This repository includes a linked developer-selector build path but is not a self-contained playable campaign. Run `python3 tools/build98.py out --diagnostic` to build a verified raw BIN/CUE containing only the resident selector, without gameplay volumes. Generated proprietary asset banks, the recovered M29 source workspace, emulator/BIOS files, executables and disc images are not included. The two-world M116 checkpoint requires the recovered M29 source and rig data; see the M116 milestone for its exact build command. Run python3 tests/test_visibility117.py for the asset-independent selector/culling regression gate. No new playable image was produced for M87–M98.
+This repository includes a linked developer-selector build path but is not a self-contained playable campaign. Run `python3 tools/build98.py out --diagnostic` to build a verified raw BIN/CUE containing only the resident selector, without gameplay volumes. Generated proprietary asset banks, the recovered M29 source workspace, emulator/BIOS files, executables and disc images are not included. The two-world M116 checkpoint requires the recovered M29 source and rig data; see the M116 milestone. The M118 three-world candidate requires the CCC v0.65 output; its builder and host tests are in the [M118 codekit](milestones/m118-codekit.zip). See [M118 status](milestones/M118.md) and the [documentation bundle](milestones/m118-docs.zip). Run python3 tests/test_visibility117.py for the asset-independent selector/culling regression gate. No new playable image was produced for M87–M98.
 
 Reproduce the available checkpoint regressions and locate the historical native source archives:
 
@@ -52,7 +55,7 @@ python3 tools/regression95.py
 python3 tools/recover_native95.py /path/to/downloads
 ```
 
-Next priorities: recover the missing unified build inputs; integrate the save and animation changes into the native runtime; complete remaining source-driven gameplay, dialogue and audio across every location; verify continuous play on an emulator and real hardware.
+Next priorities: integrate the remaining seven locations and all sixteen minigames into the current disc; finish source-driven quests, enemies, animations, dialogue and audio; then verify the three-world build and later full campaign in an emulator and on real hardware.
 
 Spyro and Enter the Dragonfly belong to their respective rights holders. This independent project is not affiliated with them.
 
