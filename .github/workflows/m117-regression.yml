@@ -1,0 +1,40 @@
+name: M117 native visibility regression
+
+on:
+  push:
+    branches:
+      - main
+      - classic-v0.75
+    paths:
+      - "src/select116.h"
+      - "src/frustum07.h"
+      - "src/visibility09.h"
+      - "src/visibility116.h"
+      - "tests/test_visibility117.py"
+      - ".github/workflows/m117-regression.yml"
+  pull_request:
+    branches:
+      - main
+      - classic-v0.75
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: UBSan host regression
+        run: python3 tests/test_visibility117.py
+      - name: ASan and UBSan host regression
+        env:
+          ETD_SANITIZERS: address,undefined
+          ASAN_OPTIONS: detect_leaks=0:abort_on_error=1
+        run: |
+          ASAN_LIB="$(cc -print-file-name=libasan.so)"
+          LD_PRELOAD="$ASAN_LIB" python3 tests/test_visibility117.py
