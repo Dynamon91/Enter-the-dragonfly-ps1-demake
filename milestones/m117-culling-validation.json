@@ -1,0 +1,30 @@
+{
+  "milestone": 117,
+  "scope": "asset-independent host regression; no production gameplay code changed",
+  "test_cases": 10,
+  "selector_checks": [
+    "malformed headers and lengths",
+    "null pointers",
+    "coordinate bounds",
+    "empty neighborhoods",
+    "inclusive AABB boundaries",
+    "stable source ordering",
+    "slot-cap fallback",
+    "resident-byte-budget fallback",
+    "exact budget acceptance",
+    "invalid candidate sizes fail closed"
+  ],
+  "randomized_aabbs": 30000,
+  "camera_headings_covered": 64,
+  "clip_planes_covered": 5,
+  "conservatively_visible_vertex_samples": 224102,
+  "sampled_false_negatives": 0,
+  "boxes_culled_without_sampled_frustum_intersection": 11304,
+  "sanitizers": [
+    "UBSan",
+    "ASan+UBSan"
+  ],
+  "source_banks_used": false,
+  "emulator_or_hardware_verification": false,
+  "campaign_completion_credit": false
+}

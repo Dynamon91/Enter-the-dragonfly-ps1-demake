@@ -1,14 +1,14 @@
-# Classic demake completion — v0.75 lineage / M95
+# Classic demake completion — v0.75 lineage / M117
 
-**51% estimated complete / 49% remaining.** Scope: the released original adventure, all 90 dragonflies, Dragon Realms, eight released adventure levels and Ripto's arena. Expanded Mode is excluded. This is a subjective engineering estimate with an explicit weighted rubric, not a measured fraction of code, assets, or elapsed time. Source availability is tracked independently and earns no level-conversion credit by itself. Host tests are not emulator/hardware verification.
+**51.4% estimated complete / 48.6% remaining (51% / 49% rounded).** Scope: the released original adventure, all 90 dragonflies, Dragon Realms, eight released adventure levels and Ripto's arena. Expanded Mode is excluded. This is a subjective engineering estimate with an explicit weighted rubric, not a measured fraction of code, assets, or elapsed time. Source availability is tracked independently and earns no level-conversion credit by itself. Host tests are not emulator/hardware verification.
 
 | Category | Weight | Estimated completion | Weighted points |
 |---|---:|---:|---:|
 | Core PS1 engine | 25% | 76% | 19.00 |
 | Original locations and quests | 55% | 48% | 26.40 |
 | Audio, menus and presentation | 10% | 35% | 3.50 |
-| Testing and release readiness | 10% | 20% | 2.00 |
-| Total | 100% | | 50.90 (rounds to 51%) |
+| Testing and release readiness | 10% | 25% | 2.50 |
+| Total | 100% | | 51.40 (rounds to 51%) |
 
 ## Evidence and scoring
 
@@ -31,7 +31,7 @@ Location milestones: 0 = source only; 20 = converted static bank; 40 = native tr
 
 Equal-weight location average 48%. Original source location containers 10/10, native source-derived location prototypes 10/10 historically, fully verified continuous original locations 0/10. A per-world session ledger for implemented collectibles is integrated; the full original 90-dragonfly ledger and all minigames remain outstanding. CCC's six tested identities do not mean six verified in a complete playthrough or all CCC challenges completed.
 
-Presentation: equal estimates for original music (10), sound effects (50), dialogue (50), menus and UI (30), average 35%. QA: host regression and reproducible-build coverage (80), actual emulator boot/play (0), real hardware testing (0), full campaign playthrough (0), average 20%.
+Presentation: equal estimates for original music (10), sound effects (50), dialogue (50), menus and UI (30), average 35%. QA: host regression and reproducible-build coverage (80), partial independent Mednafen developer-EXE entry/movement/return (20), normal BIOS-only boot (0), real hardware testing (0), full campaign playthrough (0), average 25%. The 20% emulator subscore is limited to the two-world developer-EXE smoke tests; it is not a full boot or playthrough.
 
 Use the same rubric for future milestones. A version increment or new synthetic test does not automatically raise completion. Reassess the categories when evidence changes; estimates may decrease if a regression is discovered.
 
@@ -148,3 +148,14 @@ Final disc SHA256 480000d4f7fff841789bf6078d762006638ad434d4741b48bde9dd4bd8f896
 ## M116 — Adaptive terrain residency
 
 [Visibility and cache validation](milestones/m116-visibility.md). Actual Mednafen captures show increased visible scenery in both worlds. No new levels; full-game estimate unchanged.
+
+
+## Milestone 117 — Conservative visibility and adaptive-residency regression gate
+
+Added an asset-independent host test that compiles the exact production M116 selector, camera-space transform, frustum planes and conservative AABB culler. Ten test cases cover malformed index headers, null pointers, world-coordinate limits, empty neighborhoods, inclusive bounds, stable source ordering, slot-cap fallback, resident-byte-budget fallback, exact budget acceptance and invalid block sizes failing closed.
+
+The culling property pass exercised 30,000 randomized world-space AABBs across all 64 camera headings and all five clip planes. It sampled 224,102 vertices that remained inside the conservative frustum; none was hidden by the culler. 11,304 additional boxes were rejected when none of their tested points intersected that conservative frustum. Both UBSan and ASan+UBSan runs passed. Reproduce with `python3 tests/test_visibility117.py`; set `ETD_SANITIZERS=address,undefined` and preload the compiler's libasan for the combined sanitizer run.
+
+This is a host-side safety gate, not a source-bank rebuild, emulator FPS measurement or gameplay milestone. The M116 source-bank test still requires the private recovered M29 workspace and original bank data. No production gameplay code, source assets, camera/FOV, collision, reward logic or level content changed; M117 earns no campaign/location completion credit.
+
+The current estimate is 51.4% (51% rounded). The 0.5-point reassessment from 50.9% reflects only limited credit for the independent Mednafen developer-EXE entry/movement/return evidence in M113–M116. Normal BIOS-only boot, full campaign playthrough, real hardware, eight remaining locations and all sixteen minigames remain unverified or incomplete.

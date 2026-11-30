@@ -20,16 +20,16 @@
     {
       "name": "validation",
       "weight": 10,
-      "completion": 20
+      "completion": 25
     }
   ],
-  "weighted_completion": 50.9,
+  "weighted_completion": 51.4,
   "rounded_completion": 51,
   "remaining_rounded": 49,
   "source_locations_available": 10,
   "historical_native_location_prototypes": 10,
   "fully_verified_locations": 0,
-  "note": "Subjective weighted estimate; not hardware or full campaign verification.",
+  "note": "Subjective weighted estimate; partial Mednafen developer-EXE smoke tests only; no full campaign or real-hardware verification.",
   "unified_native_location_overlays": 10,
   "original_portals_verified": 0,
   "hub_travel_entries_host_tested": 8,
@@ -43,8 +43,8 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 116,
-  "latest_source_milestone_notes": "M116 adaptive terrain residency and conservative culling: 29337 anchors checked, 19840 floor queries equivalent on same resident set, both levels independently entered/moved/returned with extended visible scenery. No new campaign levels.",
+  "latest_source_milestone": 117,
+  "latest_source_milestone_notes": "M117 adds an asset-independent ASan/UBSan host regression for the M116 selector and conservative culler: 30,000 AABBs, 224,102 conservatively visible samples, zero sampled false-negatives, all 64 headings and five planes covered. No gameplay credit. Validation is re-scored to 25% to reflect the partial independent Mednafen developer-EXE smoke tests in M113–M116; full boot, campaign and hardware remain unverified.",
   "full_ps2_source_conversion": {
     "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
     "files": 103,
@@ -126,5 +126,23 @@
     "verified_iso_files": 103,
     "source_gameplay_containers": 26,
     "full_m29_source_recovered": true
+  },
+  "latest_quality_gate": {
+    "milestone": 117,
+    "scope": "asset-independent host regression; no production gameplay code changed",
+    "test_cases": 10,
+    "randomized_aabbs": 30000,
+    "camera_headings_covered": 64,
+    "clip_planes_covered": 5,
+    "conservatively_visible_vertex_samples": 224102,
+    "sampled_false_negatives": 0,
+    "boxes_culled_without_sampled_frustum_intersection": 11304,
+    "sanitizers": [
+      "UBSan",
+      "ASan+UBSan"
+    ],
+    "original_source_banks_used": false,
+    "emulator_or_hardware_verification": false,
+    "campaign_completion_credit": false
   }
 }

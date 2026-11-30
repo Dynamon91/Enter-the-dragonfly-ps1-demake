@@ -1,37 +1,25 @@
 # Spyro: Enter the Dragonfly — PS1 demake
 
-**Experimental fan project | Classic development checkpoint M98 | 50.9% estimated completion**
+**Experimental fan project | Classic development checkpoint M117 | 51.4% estimated completion**
 
-![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-50.9%25-blue)
+![Classic campaign engineering estimate](https://img.shields.io/badge/Classic%20campaign%20estimate-51.4%25-blue)
 
 The goal is to recreate the entire released adventure on the original PlayStation: Dragon Realms, eight adventure worlds, Ripto's arena, 90 dragonflies and all 16 minigames. Target hardware: MIPS R3000A, 2 MiB RAM, 1 MiB VRAM and 512 KiB SPU RAM. An expanded restoration of the originally planned adventure is a separate future scope, not a substitute for the Classic campaign.
 
 ## Latest development
 
-- **M98:** [Raw BIN/CUE disc pipeline](milestones/m98-raw-disc.md). Streaming Mode2 Form1 encoder, verified diagnostic BIN/CUE, 4,402 sector tests and 410 independent reference comparisons.
+- **M117:** [Conservative visibility and adaptive-residency regression gate](milestones/m117-culling-validation.md). Ten asset-independent host tests compile the exact M116 selector/culler headers; 30,000 randomized AABBs across all 64 camera headings, 224,102 conservatively visible vertex samples, zero sampled false-negatives, and clean ASan/UBSan runs. Test-only milestone; no new gameplay content.
 
-- **M97:** [Linked resident developer selector and disc packer](milestones/m97-selector.md). Native MIPS-I EXE linked, 3,520 navigation cases passed, deterministic ten-volume synthetic packaging verified.
+- **M116:** [Adaptive terrain residency](milestones/m116-visibility.md). Both native Hub and Dojo scenes show expanded visible scenery in Mednafen; 29,337 anchor selections and 19,840 floor-equivalence checks. No measured FPS claim.
 
-- **M96:** [Resident overlay transfer](milestones/m96-loader.md). 100 ordered world transfers, 600 read failures and 400 corruption cases tested; native loader entry point compiled to MIPS-I.
+- **M115:** [Scalar GTE projection](milestones/m115-gte.md). Both recovered worlds render terrain in Mednafen; 16,335 projection comparisons with at most one pixel of axis error in the diagnostic.
 
-- **M95:** [Cross-system integration checks](milestones/m95-cross-system.md). 10/10 portable regression runs passed; 53,760 ledger attempts and 1,152 quest RAM alias comparisons. Historical source recovery helper added.
+- **M113:** [Independent Mednafen execution](milestones/m113-mednafen.md). Hub and Dojo entered, responded to movement, and returned to the selector using the developer-EXE launch path. Normal BIOS-only disc boot remains unverified.
 
-- **M94:** [Quest sector buffer ownership](milestones/m94-quest-buffer.md). 128 cache/retry/cancellation combinations tested; changed staging buffers trigger fresh reads and stale output is rejected.
+- **M109:** [Original source recovery and falling/defeat animations](milestones/m109-source-fall.md). The recovered modified Definitive Edition source and M29 native workspace support source-built Hub and Dojo overlays; the supplied disc is not authenticated retail media.
 
-- **M93:** [CCC dialogue reward integrity](milestones/m93-reward.md). 768 synthetic transactions tested; 160 invalid transactions rejected. Existing collected flags preserved, repeated Give events suppressed.
-
-- **M92:** [Ripto combat-state integrity](milestones/m92-boss.md). 256 simulated victories, 152,562 ticks, 12,288 accepted hits; invalid state and flag-index safeguards.
-
-- **M91:** [Dragonfly flight movement optimization](milestones/m91-flight.md). 131,072 equivalent fixture movement steps, 19,974 arrivals; 73.1% fewer division operations in the tested workload.
-
-- **M90:** [Portal and progression integrity](milestones/m90-portal-integrity.md). 1,440 ordered transition request pairs, 1,111 gate/count cases, 4,097 CRC lengths and 332 interrupted-save cases passed.
-
-- **M89:** [CD streaming physical RAM ownership](milestones/m89-cd-ram.md). 13,824 cross-channel alias cases tested; 8,640 conflicts blocked, normal scheduler and MIPS-I object compilation passed.
-
-- **M88:** [NPC pose-cache optimization](milestones/m88-pose-cache.md). 124,416 cold/warm synthetic blend cases passed with unchanged decoded values; 11.82% fewer cold-case decompressions across the exhaustive test.
-- **M87:** [Save journal optimization](milestones/m87-save-io.md). 1,662 to 998 mock frame reads per save; all 332 interrupted-write positions preserve the previous committed state in the test.
-- Earlier milestones: [progress report](PROGRESS.md), [asset restoration notes](ASSET_RESTORATION.md), [history](milestones/history).
-- Active branch: [classic-v0.75](https://github.com/Dynamon91/Enter-the-dragonfly-ps1-demake/tree/classic-v0.75). The branch name identifies the development lineage, not a new playable release.
+- Earlier milestones: [full progress report](PROGRESS.md), [asset restoration policy](ASSET_RESTORATION.md), [development history](milestones/history).
+- Active branches: [main](https://github.com/Dynamon91/Enter-the-dragonfly-ps1-demake/tree/main) and [classic-v0.75](https://github.com/Dynamon91/Enter-the-dragonfly-ps1-demake/tree/classic-v0.75), kept synchronized. The branch name identifies the development lineage, not a complete playable release.
 
 ## Campaign status
 
@@ -43,9 +31,9 @@ The goal is to recreate the entire released adventure on the original PlayStatio
 | Reward identities represented | 38/90 |
 | Fully verified continuous locations | 0/10 |
 | Native minigames completed and verified | 0/16 |
-| Emulator / real hardware verification | Pending |
+| Emulator / real hardware verification | Partial Mednafen developer-EXE smoke test in Hub and Dojo; full boot, campaign playthrough and real hardware pending |
 
-The 50.9% weighted estimate is unchanged: engine 76%, locations 48%, presentation 35%, verification 20%. It is not a verified playable completion percentage. Prior source evidence includes 13 decoded flight paths, 233 locator points and a three-form Ripto combat prototype. The original portal scripts, remaining rewards and quests, complete minigames, cinematics, original audio and permanent memory-card integration remain incomplete.
+The 51.4% weighted estimate is a subjective engineering estimate, not a verified playable completion percentage: engine 76%, locations 48%, presentation 35%, validation 25%. The validation score gives limited credit to the independent Mednafen developer-EXE smoke tests in Hub and Dojo (entry, movement and return); it does not claim normal BIOS-only disc boot, a full campaign playthrough or real-hardware verification. Prior source evidence includes 13 decoded flight paths, 233 locator points and a three-form Ripto combat prototype. Original portal scripts, remaining rewards and quests, complete minigames, cinematics, original audio and permanent memory-card integration remain incomplete.
 
 ## Historical development preview
 
@@ -55,7 +43,7 @@ The 50.9% weighted estimate is unchanged: engine 76%, locations 48%, presentatio
 
 ## Source and build requirements
 
-This repository includes a linked developer-selector build path but is not a self-contained playable campaign. Run `python3 tools/build98.py out --diagnostic` to build a verified raw BIN/CUE containing only the resident selector, without gameplay volumes. Generated proprietary asset banks, complete build inputs, executables and disc images are not included. Use locally obtained source assets and a compatible MIPS-I toolchain to recover the complete native build. No new playable image was produced for M87–M98.
+This repository includes a linked developer-selector build path but is not a self-contained playable campaign. Run `python3 tools/build98.py out --diagnostic` to build a verified raw BIN/CUE containing only the resident selector, without gameplay volumes. Generated proprietary asset banks, the recovered M29 source workspace, emulator/BIOS files, executables and disc images are not included. The two-world M116 checkpoint requires the recovered M29 source and rig data; see the M116 milestone for its exact build command. Run python3 tests/test_visibility117.py for the asset-independent selector/culling regression gate. No new playable image was produced for M87–M98.
 
 Reproduce the available checkpoint regressions and locate the historical native source archives:
 
