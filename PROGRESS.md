@@ -144,3 +144,7 @@ Final disc SHA256 480000d4f7fff841789bf6078d762006638ad434d4741b48bde9dd4bd8f896
 ## M115 — Scalar GTE projection
 
 [Native renderer verification](milestones/m115-gte.md). Both worlds display terrain in Mednafen using hardware projection; native diagnostic max 1 pixel axis difference. Full visibility, other worlds and normal disc boot still pending.
+
+## M116 — Adaptive terrain residency
+
+[Visibility and cache validation](milestones/m116-visibility.md). Actual Mednafen captures show increased visible scenery in both worlds. No new levels; full-game estimate unchanged.

@@ -1,0 +1,43 @@
+[
+  {
+    "world": 0,
+    "anchors": 19200,
+    "nonempty": 12265,
+    "expanded": 9852,
+    "empty": 6935,
+    "max_resident_bytes": 542720,
+    "arena_budget": 548864,
+    "max_resident_blocks": 16,
+    "slot_budget": 16,
+    "radius_histogram": {
+      "1536": 8,
+      "1792": 19,
+      "2048": 23,
+      "2304": 30,
+      "2560": 12185
+    },
+    "actual_bank_loads": 174,
+    "floor_equivalence_cases": 5568,
+    "valid_floor_queries": 506
+  },
+  {
+    "world": 1,
+    "anchors": 10137,
+    "nonempty": 8817,
+    "expanded": 8442,
+    "empty": 1320,
+    "max_resident_bytes": 471040,
+    "arena_budget": 471040,
+    "max_resident_blocks": 28,
+    "slot_budget": 28,
+    "radius_histogram": {
+      "1792": 25,
+      "2048": 33,
+      "2304": 116,
+      "2560": 8643
+    },
+    "actual_bank_loads": 446,
+    "floor_equivalence_cases": 14272,
+    "valid_floor_queries": 1540
+  }
+]

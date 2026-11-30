@@ -43,8 +43,8 @@
   "boss_forms_host_tested": 3,
   "source_actor_definitions_audited": 533,
   "source_dialogue_scripts_audited": 238,
-  "latest_source_milestone": 115,
-  "latest_source_milestone_notes": "M115 scalar register-return GTE path restores textured ground in both integrated worlds, actual Mednafen movement/return tests and 16,335 native GTE diagnostic projections. Draw distance and full accuracy still pending.",
+  "latest_source_milestone": 116,
+  "latest_source_milestone_notes": "M116 adaptive terrain residency and conservative culling: 29337 anchors checked, 19840 floor queries equivalent on same resident set, both levels independently entered/moved/returned with extended visible scenery. No new campaign levels.",
   "full_ps2_source_conversion": {
     "source_sha256": "1f2c3f69bc5eb0e7707651eef98339e4008646d9289bd8c55be2a2db9c789c05",
     "files": 103,
@@ -69,14 +69,14 @@
   "current_recovered_gameplay_disc": {
     "locations": 2,
     "fully_verified": 0,
-    "raw_sectors": 6034,
+    "raw_sectors": 6036,
     "existing_files_preserved": 9,
     "patched_executables": 0,
     "developer_return_hook": true,
     "session_reward_identities": 625,
     "session_persistence": true,
     "memory_card": "experimental dedicated card only, host tested, hardware unverified",
-    "emulator_verified": "partial Mednafen developer EXE smoke test",
+    "emulator_verified": "partial Mednafen developer EXE entry, movement, return",
     "automatic_respawn": true,
     "loader_read_calls_before": 550,
     "loader_read_calls_after": 41,
@@ -110,7 +110,15 @@
     "gte_scalar_projection": true,
     "gte_projection_tests": 16335,
     "gte_max_axis_error_pixels": 1,
-    "major_projection_defect_corrected": true
+    "major_projection_defect_corrected": true,
+    "adaptive_residency": true,
+    "visibility_anchors_checked": 29337,
+    "expanded_anchors": 18294,
+    "floor_equivalence_cases": 19840,
+    "spawn_resident_sectors": {
+      "hub": 9,
+      "dojo": 17
+    }
   },
   "source_recovery": {
     "archive_parts": 8,
