@@ -38,3 +38,10 @@ jobs:
         run: |
           ASAN_LIB="$(cc -print-file-name=libasan.so)"
           LD_PRELOAD="$ASAN_LIB" python3 tests/test_visibility117.py
+      - name: Package public source snapshot
+        run: tar --exclude=.git -czf etd-m117-source-snapshot.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etd-m117-source-snapshot
+          path: etd-m117-source-snapshot.tar.gz
+          retention-days: 1
