@@ -140,3 +140,7 @@ Final disc SHA256 480000d4f7fff841789bf6078d762006638ad434d4741b48bde9dd4bd8f896
 ## M113 — Actual independent emulator smoke test
 
 [Mednafen execution and corrections](milestones/m113-mednafen.md). Two levels enter and return; dedicated empty-session card save/load across restart works. Major graphical errors and normal disc boot remain pending. Overall historical estimate unchanged.
+
+## M115 — Scalar GTE projection
+
+[Native renderer verification](milestones/m115-gte.md). Both worlds display terrain in Mednafen using hardware projection; native diagnostic max 1 pixel axis difference. Full visibility, other worlds and normal disc boot still pending.
